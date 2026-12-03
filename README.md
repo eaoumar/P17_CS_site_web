@@ -24,6 +24,8 @@ Ce tableau de bord permet de visualiser la **disponibilité des tranches nucléa
 | Fonctionnalité | Description |
 |---|---|
 | **Carte interactive** | Carte Leaflet de la France avec un marqueur par centrale. Clic → panneau de détail des tranches avec barres de puissance. |
+| **Fiche centrale** | Dans le panneau : puissance installée, puissance minimale, mise en service, palier, réserve secondaire, localisation, arrêts par an et jours d'arrêt (prévus / fortuits). Chaque bloc cite sa source ; une valeur manquante s'affiche « Non disponible ». Voir [`data_groupe1/README.md`](data_groupe1/README.md). |
+| **Production réelle RTE** *(prête, en attente des données du Groupe 2)* | Production de chaque tranche dans le panneau et l'info-bulle de la carte, production annuelle dans la fiche. Rien ne s'affiche tant que les fichiers de production ne sont pas générés. |
 | **Graphique historique** | Courbe de disponibilité depuis 2014. Mode total France, total par site, tranche unique ou comparaison multi-tranches. Résolution horaire (≤ 31 jours) ou journalière. |
 | **Chiffres clés** | Bandeau d'accueil avec la puissance totale disponible, le nombre de réacteurs actifs, et la date du dernier relevé. |
 | **Barre de recherche** | Autocomplétion sur les noms de centrales depuis la page d'accueil, navigation directe vers la carte. |
@@ -101,6 +103,24 @@ Ce script Python interroge l'API EDF Open Data et produit quatre fichiers dans `
 | `src/assets/events.json` | Événements bruts d'indisponibilité **depuis 2014**. | Graphique historique (toutes les courbes) |
 | `src/assets/units.json` | Liste des réacteurs avec puissance nominale et coordonnées GPS. | Carte, graphique (référence nominale) |
 
+### Étape 3 (facultative) — Fiche centrale et production réelle
+
+Ces fichiers sont versionnés : il n'est utile de les régénérer que pour mettre à jour les données. Le détail (sources, méthodes, questions ouvertes) est dans [`data_groupe1/README.md`](data_groupe1/README.md).
+
+```bash
+python data_groupe1/build_correspondance.py
+python data_groupe1/build_centrales_infos.py
+python data_groupe1/build_production.py --csv production_nucleaire.csv
+```
+
+| Fichier généré | Contenu | Utilisé par |
+|---|---|---|
+| `src/assets/centrales_infos.json` | Fiche par réacteur et par centrale, indicateurs d'arrêts, production annuelle | Fiche du panneau centrale |
+| `src/assets/production_horaire.json` | Production RTE horaire sur les 62 derniers jours | Info-bulle de la carte, panneau centrale |
+| `src/assets/production_journaliere.json` | Production RTE moyenne par jour sur tout l'historique | Dates plus anciennes |
+
+`production_nucleaire.csv` est le livrable du Groupe 2 (colonnes `unit_name`, `datetime_utc`, `production_mw`). Il n'est pas versionné. Sans lui, les deux fichiers de production n'existent pas et le site s'affiche sans production.
+
 ---
 
 ## Lancer le serveur de développement
@@ -119,6 +139,7 @@ Ouvrir [http://localhost:4200/home](http://localhost:4200/home) dans le navigate
 ancien_git_site_web/
 │
 ├── convert.py                   ← Script Python : API EDF Open Data → JSON (données de disponibilité)
+├── data_groupe1/                ← Scripts de la fiche centrale et de la production RTE (voir son README)
 ├── api_config.json              ← Clé API EDF (non versionné, à créer localement)
 │
 ├── public/
@@ -151,6 +172,9 @@ ancien_git_site_web/
         ├── donnees.json                 ← Généré par convert.py (non versionné)
         ├── donnees_daily.json           ← Généré par convert.py (non versionné)
         ├── events.json                  ← Généré par convert.py (non versionné)
+        ├── centrales_infos.json         ← Fiche centrale, généré par data_groupe1/
+        ├── production_horaire.json      ← Production RTE, généré par data_groupe1/build_production.py
+        ├── production_journaliere.json  ← (idem, absents tant que le Groupe 2 n'a pas livré)
         └── units.json                   ← Généré par convert.py (non versionné)
 ```
 
@@ -198,7 +222,10 @@ Composants                        DatasetService
    ├── getSnapshotForDateTime()  ──────► indexedEvents$ + units$  (shareReplay)
    ├── getTotalProductionSeries() ─────► indexedEvents$ + units$
    ├── getTimeSeriesForTranches() ─────► indexedEvents$ + units$
-   └── getDailyRecords()          ─────► dailyData$              ──► donnees_daily.json
+   ├── getDailyRecords()          ─────► dailyData$              ──► donnees_daily.json
+   ├── getCentraleInfos()         ─────► infos$                  ──► centrales_infos.json
+   └── getProductionSnapshot() /  ─────► prodHoraire$ + prodJour$ ─► production_*.json
+       getProductionSeriesForTranches()   (null si fichier absent)
 ```
 
 ---
