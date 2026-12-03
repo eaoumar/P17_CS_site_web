@@ -23,10 +23,10 @@
 // ============================================================
 
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
-import { Subscription } from 'rxjs';
+import { Subscription, combineLatest } from 'rxjs';
 import { Dispo } from '../app.component.models';
 import { CommonModule } from '@angular/common';
-import { CentraleInfos, DatasetService, FicheTranche, SourceInfo } from '../srvices/dataset.service';
+import { CentraleInfos, DatasetService, FicheTranche, ProductionPoint, SourceInfo } from '../srvices/dataset.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { registerLocaleData } from '@angular/common';
@@ -96,6 +96,14 @@ export class CentraleComponent implements OnInit, OnDestroy {
   // Année choisie dans la section « Arrêts » (null tant qu'aucune donnée).
   anneeArrets: string | null = null;
 
+  /** Production réelle RTE (Groupe 2) à l'instant choisi, par tranche. null = fichiers absents. */
+  production: Record<string, ProductionPoint> | null = null;
+
+  /** Année affichée dans le bloc « Production annuelle » de la fiche. */
+  anneeProduction: string | null = null;
+
+  private productionSub?: Subscription;
+
   // Abonnements RxJS, annulés proprement dans ngOnDestroy.
   private subs = new Subscription();
 
@@ -110,6 +118,7 @@ export class CentraleComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.subs.unsubscribe();
+    this.productionSub?.unsubscribe();
   }
 
   /**
@@ -198,6 +207,7 @@ export class CentraleComponent implements OnInit, OnDestroy {
     if (!this.centraleName) return;
 
     this.fetchInfos();
+    this.fetchProduction();
 
     this.datasetService.getSnapshotForDateTime(this.selectedDate, this.selectedHour)
     .subscribe({
@@ -234,7 +244,76 @@ export class CentraleComponent implements OnInit, OnDestroy {
       const completes = enCours ? annees.filter(a => a < enCours) : annees;
       this.anneeArrets = completes.length ? completes[completes.length - 1]
                        : annees.length ? annees[annees.length - 1] : null;
+      // Production : dernière année complète (couverture ≥ 95 %), sinon la dernière.
+      const anneesP = this.anneesProduction();
+      const completesP = anneesP.filter(a => (this.couvertureMin(a) ?? 0) >= 0.95);
+      this.anneeProduction = completesP.length ? completesP[completesP.length - 1]
+                           : anneesP.length ? anneesP[anneesP.length - 1] : null;
     }));
+  }
+
+  /**
+   * Production réelle à l'instant choisi (production_horaire.json, ou moyenne
+   * du jour). Si aucun fichier de production n'existe, production reste null
+   * et le panneau n'affiche rien de plus qu'avant.
+   */
+  private fetchProduction(): void {
+    this.productionSub?.unsubscribe();
+    const cle = `${this.selectedDate}|${this.selectedHour}`;
+    this.productionSub = combineLatest([
+      this.datasetService.hasProduction(),
+      this.datasetService.getProductionSnapshot(this.selectedDate, this.selectedHour)
+    ]).subscribe(([ok, p]) => {
+      if (cle !== `${this.selectedDate}|${this.selectedHour}`) return; // réponse d'un autre instant
+      this.production = ok ? p : null;
+    });
+  }
+
+  /** Production totale de la centrale (somme des tranches connues), null si aucune. */
+  totalProduction(): number | null {
+    if (!this.production || !this.additionalData) return null;
+    const connues = this.additionalData.map(t => this.production![t.tranche]).filter(Boolean);
+    return connues.length ? connues.reduce((s, p) => s + p!.mw, 0) : null;
+  }
+
+  /** Vrai si au moins une tranche n'a qu'une moyenne journalière à cet instant. */
+  productionJournaliere(): boolean {
+    return Object.values(this.production ?? {}).some(p => p.resolution === 'jour');
+  }
+
+  /** Années pour lesquelles au moins une tranche a une production annuelle. */
+  anneesProduction(): string[] {
+    const annees = new Set<string>();
+    for (const t of this.infos?.tranches ?? []) Object.keys(t.production_annuelle_mwh ?? {}).forEach(a => annees.add(a));
+    return [...annees].sort();
+  }
+
+  /** Plus petite couverture de l'année parmi les tranches qui ont une valeur. */
+  couvertureMin(annee: string): number | null {
+    const c = (this.infos?.tranches ?? [])
+      .map(t => t.production_couverture?.[annee])
+      .filter((v): v is number => v !== null && v !== undefined);
+    return c.length ? Math.min(...c) : null;
+  }
+
+  /** Production annuelle d'une tranche, en GWh (null si inconnue). */
+  productionGWh(t: FicheTranche, annee: string | null): number | null {
+    const v = annee ? t.production_annuelle_mwh?.[annee] : null;
+    return v === null || v === undefined ? null : v / 1000;
+  }
+
+  /** Part des heures connues (en %) si l'année est incomplète pour la tranche, sinon null. */
+  couverturePartielle(t: FicheTranche, annee: string | null): number | null {
+    const c = annee ? t.production_couverture?.[annee] : null;
+    return c === null || c === undefined || c >= 0.995 ? null : Math.round(c * 100);
+  }
+
+  sourceProduction(): SourceInfo | null {
+    return this.infos?.tranches.find(t => t.sources.production)?.sources.production ?? null;
+  }
+
+  onAnneeProduction(event: Event): void {
+    this.anneeProduction = (event.target as HTMLSelectElement).value;
   }
 
   toggleFiche(): void {

@@ -11,7 +11,8 @@
       "TIME_LABEL": "Heure",
       "LOADING_MESSAGE": "Chargement des données...",
       "HOUR_LABEL": "Heure",
-      "HISTORICAL_NOTE": "Données historiques - résolution journalière (midi)"
+      "HISTORICAL_NOTE": "Données historiques - résolution journalière (midi)",
+      "PRODUCTION": "Production réelle :"
     },
     "HISTOGRAM": {
       "CENTRALE_LABEL": "Site nucléaire",
@@ -157,6 +158,8 @@
       "MW": "MW",
       "CLICK_FOR_DETAILS": "Cliquer pour voir les détails",
       "LOADING": "Chargement des données...",
+      "PRODUCTION": "Production réelle :",
+      "PRODUCTION_DAILY": "moyenne du jour",
       "FICHE": {
         "TITLE": "Fiche de la centrale",
         "SUMMARY": "Résumé",
@@ -184,7 +187,11 @@
         "OUTAGES_METHOD": "Un arrêt correspond à une période où la puissance disponible déclarée est nulle. Source : indisponibilités publiées par EDF.",
         "NOT_AVAILABLE": "Non disponible",
         "SOURCE": "Source",
-        "RETRIEVED_ON": "récupéré le {{date}}"
+        "RETRIEVED_ON": "récupéré le {{date}}",
+        "PRODUCTION": "Production annuelle (RTE)",
+        "PRODUCTION_UNIT": "GWh",
+        "PRODUCTION_PARTIAL": "{{pct}} % des heures",
+        "PRODUCTION_METHOD": "Somme des productions horaires publiées par RTE pour chaque groupe. Une année incomplète est signalée par la part des heures connues."
       }
     },
     "ERROR": {

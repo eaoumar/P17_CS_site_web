@@ -11,7 +11,8 @@
       "TIME_LABEL": "Time",
       "LOADING_MESSAGE": "Loading data...",
       "HOUR_LABEL": "Hour",
-      "HISTORICAL_NOTE": "Historical data - daily resolution (noon)"
+      "HISTORICAL_NOTE": "Historical data - daily resolution (noon)",
+      "PRODUCTION": "Actual generation:"
     },
     "HISTOGRAM": {
       "CENTRALE_LABEL": "Nuclear site",
@@ -157,6 +158,8 @@
       "MW": "MW",
       "CLICK_FOR_DETAILS": "Click to see details",
       "LOADING": "Loading data...",
+      "PRODUCTION": "Actual generation:",
+      "PRODUCTION_DAILY": "daily average",
       "FICHE": {
         "TITLE": "Plant information",
         "SUMMARY": "Summary",
@@ -184,7 +187,11 @@
         "OUTAGES_METHOD": "An outage is a period during which the declared available capacity is zero. Source: outages published by EDF.",
         "NOT_AVAILABLE": "Not available",
         "SOURCE": "Source",
-        "RETRIEVED_ON": "retrieved on {{date}}"
+        "RETRIEVED_ON": "retrieved on {{date}}",
+        "PRODUCTION": "Annual generation (RTE)",
+        "PRODUCTION_UNIT": "GWh",
+        "PRODUCTION_PARTIAL": "{{pct}}% of hours",
+        "PRODUCTION_METHOD": "Sum of the hourly generation published by RTE for each unit. An incomplete year shows the share of hours with data."
       }
     },
     "ERROR": {

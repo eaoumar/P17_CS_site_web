@@ -272,6 +272,29 @@ def calculer_indicateurs(corresp):
 
 # ─── Construction ─────────────────────────────────────────────────────────────
 
+PRODUCTION_META = None
+
+
+def conserver_production(reacteurs):
+    """
+    Reprend la production annuelle déjà écrite par build_production.py dans le
+    fichier existant, pour qu'une nouvelle génération de la fiche ne l'efface
+    pas (le CSV du Groupe 2 est lourd et n'est pas versionné).
+    """
+    global PRODUCTION_META
+    if not OUT_JSON.exists():
+        return
+    with open(OUT_JSON, encoding="utf-8") as f:
+        ancien = json.load(f)
+    PRODUCTION_META = ancien.get("_meta_production")
+    for nom, fiche in reacteurs.items():
+        a = ancien.get(nom) or {}
+        if "production_annuelle_mwh" in a:
+            fiche["production_annuelle_mwh"] = a["production_annuelle_mwh"]
+            fiche["production_couverture"] = a.get("production_couverture")
+            fiche["sources"]["production"] = (a.get("sources") or {}).get("production")
+
+
 def construire():
     with open(UNITS_JSON, encoding="utf-8") as f:
         units = json.load(f)
@@ -371,7 +394,10 @@ def construire():
             },
         }
 
+    conserver_production(reacteurs)
     sortie = {**reacteurs, "_centrales": centrales}
+    if PRODUCTION_META:
+        sortie["_meta_production"] = PRODUCTION_META
     # Métadonnées lues par le site (année partielle, date de génération).
     sortie["_meta"] = {
         "derniere_publication": meta_ind.get("derniere_publication_api") if meta_ind else None,

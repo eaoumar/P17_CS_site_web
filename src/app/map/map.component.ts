@@ -19,10 +19,10 @@ import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, OnDestroy, OnInit } from '@angular/core';
 import * as L from 'leaflet';
 import { Subscription } from 'rxjs';
-import { DatasetService } from '../srvices/dataset.service';
+import { DatasetService, ProductionPoint } from '../srvices/dataset.service';
 import { DataSets, DateLimits, Dispo } from '../app.component.models';
 import { CentraleComponent } from '../centrale/centrale.component';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
@@ -85,6 +85,12 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
   // requête, évitant ainsi des réponses qui arrivent dans le désordre.
   private mapSub?: Subscription;
 
+  /** Production réelle RTE (Groupe 2) à l'instant choisi, par tranche. Vide sans fichier. */
+  private production: Record<string, ProductionPoint> = {};
+  private productionSub?: Subscription;
+  /** Tranches de chaque centrale à l'instant choisi (pour sommer la production). */
+  private tranchesParCentrale = new Map<string, string[]>();
+
   // Conteneur d'abonnements secondaires (date limits...).
   // Tous sont annulés proprement dans ngOnDestroy().
   private subs = new Subscription();
@@ -96,7 +102,8 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
   constructor(
     private datasetService: DatasetService,
     private router: Router,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
+    private translate: TranslateService
   ) {}
 
   // ─── Cycle de vie Angular ─────────────────────────────────────────────────
@@ -105,6 +112,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
    *  (changement de route) pour éviter les memory leaks. */
   ngOnDestroy(): void {
     this.subs.unsubscribe();
+    this.productionSub?.unsubscribe();
   }
 
   /**
@@ -245,10 +253,20 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
       }
     });
 
+    // Production réelle : objet vide si les fichiers du Groupe 2 sont absents.
+    this.productionSub?.unsubscribe();
+    this.productionSub = this.datasetService.getProductionSnapshot(this.selectedDate, this.selectedHour)
+      .subscribe(p => this.production = p);
+
     this.mapSub = this.datasetService.getSnapshotForDateTime(this.selectedDate, this.selectedHour)
       .subscribe({
       next: (data: any[]) => {
         // Un marqueur par centrale : on garde la première tranche de chaque centrale
+        this.tranchesParCentrale.clear();
+        for (const r of data) {
+          if (!this.tranchesParCentrale.has(r.centrale)) this.tranchesParCentrale.set(r.centrale, []);
+          this.tranchesParCentrale.get(r.centrale)!.push(r.tranche);
+        }
         const byCentrale = new Map<string, any>();
         for (const r of data) {
           if (!byCentrale.has(r.centrale)) byCentrale.set(r.centrale, r);
@@ -273,6 +291,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
 
             // Affiche le popup au survol
             marker.on('mouseover', (e) => {
+              popup.setContent(this.contenuPopup(dispo.centrale));
               popup.setLatLng(e.target.getLatLng()).openOn(this.map);
             }, this);
 
@@ -308,6 +327,25 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
         this.isLoading = false;
       }
     });
+  }
+
+  /**
+   * Contenu de l'info-bulle d'un marqueur : nom de la centrale, plus la
+   * production réelle (somme des tranches connues) quand elle existe.
+   */
+  private contenuPopup(centrale: string): string {
+    const echapper = (t: string) => t.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+    let html = `<b>${echapper(centrale)}</b>`;
+    const points = (this.tranchesParCentrale.get(centrale) ?? [])
+      .map(t => this.production[t]).filter((p): p is ProductionPoint => !!p);
+    if (points.length) {
+      const total = points.reduce((s, p) => s + p.mw, 0);
+      const lang = this.translate.currentLang === 'en' ? 'en-GB' : 'fr-FR';
+      const jour = points.some(p => p.resolution === 'jour')
+        ? ` (${this.translate.instant('CENTRALE.PRODUCTION_DAILY')})` : '';
+      html += `<br>${this.translate.instant('MAP.PRODUCTION')} ${Math.round(total).toLocaleString(lang)} MW${jour}`;
+    }
+    return html;
   }
 
   /**
