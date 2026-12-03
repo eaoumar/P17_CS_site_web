@@ -68,8 +68,13 @@ export interface FicheTranche {
   arrets_par_an: ParAnnee;
   jours_arret: Record<string, JoursArret | null> | null;
   planifie_futur: ArretFutur[] | null;
-  arret_definitif: string | null;
-  sources: { caracteristiques: SourceInfo | null; indicateurs: SourceInfo | null };
+  statut: 'en service' | 'arrêté définitivement' | null;
+  date_arret_definitif: string | null;   // AAAA-MM-JJ, null si en service
+  // Production réelle RTE (Groupe 2, ajoutée par build_production.py). Absente tant que le CSV n'est pas livré.
+  production_annuelle_mwh?: ParAnnee;
+  production_couverture?: ParAnnee;   // part des heures de l'année présentes (1 = année complète)
+  sources: { caracteristiques: SourceInfo | null; arret_definitif: SourceInfo | null; indicateurs: SourceInfo | null;
+             production?: SourceInfo | null };
 }
 
 export interface ResumeCentrale {
@@ -84,6 +89,39 @@ export interface ResumeCentrale {
 export interface MetaInfos {
   derniere_publication: string | null;  // dernière publication de l'API indisponibilités (AAAA-MM-JJ)
   genere_le: string | null;             // date de génération du fichier (ISO)
+}
+
+// ─── Production réelle RTE (Groupe 2) ────────────────────────────────────────
+// Fichiers produits par data_groupe1/build_production.py à partir de
+// production_nucleaire.csv. Tant qu'ils sont absents, toutes les méthodes de
+// production renvoient « pas de donnée » et le site n'affiche rien de plus.
+
+/** assets/production_horaire.json : un point par heure sur les derniers jours. */
+export interface ProductionHoraireFichier {
+  _meta: ProductionMeta;
+  debut_utc: string;                              // première heure, ISO UTC
+  pas_s: number;                                  // 3600
+  unites: Record<string, (number | null)[]>;      // MW, null = heure sans donnée
+}
+
+/** assets/production_journaliere.json : moyenne par jour de Paris sur tout l'historique. */
+export interface ProductionJournaliereFichier {
+  _meta: ProductionMeta;
+  debut: string;                                  // premier jour AAAA-MM-JJ (Paris)
+  unites: Record<string, (number | null)[]>;      // MW moyens, null = jour incomplet
+}
+
+export interface ProductionMeta {
+  source: string;
+  genere_le: string;
+  premiere_heure_utc: string;
+  derniere_heure_utc: string;
+}
+
+/** Production d'un réacteur à un instant. resolution = 'jour' si seule la moyenne du jour existe. */
+export interface ProductionPoint {
+  mw: number;
+  resolution: 'heure' | 'jour';
 }
 
 export interface CentraleInfos {
@@ -116,12 +154,25 @@ export class DatasetService {
   private units$:        Observable<any[]>;   // réacteurs + GPS (units.json)
   private indexedEvents$: Observable<Map<string, {b:number, e:number, a:number}[]>>;
   private infos$:        Observable<Record<string, any>>;   // fiches centrales (centrales_infos.json)
+  private prodHoraire$:  Observable<ProductionHoraireFichier | null>;     // production RTE horaire (Groupe 2)
+  private prodJour$:     Observable<ProductionJournaliereFichier | null>; // production RTE journalière (Groupe 2)
 
   constructor(private http: HttpClient) {
     // catchError avant shareReplay : en cas d'échec, {} est mis en cache
     // (pas de nouvelle requête à chaque ouverture du panneau).
     this.infos$ = this.http.get<Record<string, any>>('assets/centrales_infos.json').pipe(
       catchError(() => of({})),
+      shareReplay(1)
+    );
+    // Production RTE : fichier absent → null mis en cache, aucune erreur affichée.
+    this.prodHoraire$ = this.http.get<ProductionHoraireFichier>('assets/production_horaire.json').pipe(
+      map(f => (f && f.unites ? f : null)),
+      catchError(() => of(null)),
+      shareReplay(1)
+    );
+    this.prodJour$ = this.http.get<ProductionJournaliereFichier>('assets/production_journaliere.json').pipe(
+      map(f => (f && f.unites ? f : null)),
+      catchError(() => of(null)),
       shareReplay(1)
     );
     this.allData$   = this.http.get<any[]>(this.baseUrl).pipe(shareReplay(1));
@@ -498,6 +549,114 @@ export class DatasetService {
     );
   }
 
+  // ─── Production réelle RTE (Groupe 2) ───────────────────────────────────────
+  //
+  // Les timestamps sont en millisecondes, comme ceux de getTimeSeriesForTranches :
+  // les séries de production se superposent donc directement aux courbes de
+  // disponibilité dans l'histogramme (tâche T2.3).
+
+  /** Vrai dès qu'au moins un des deux fichiers de production est présent. */
+  hasProduction(): Observable<boolean> {
+    return combineLatest([this.prodHoraire$, this.prodJour$]).pipe(map(([h, j]) => !!(h || j)));
+  }
+
+  /** Métadonnées (source, période couverte), null sans fichier. */
+  getProductionMeta(): Observable<ProductionMeta | null> {
+    return combineLatest([this.prodHoraire$, this.prodJour$]).pipe(map(([h, j]) => h?._meta ?? j?._meta ?? null));
+  }
+
+  /**
+   * Production de chaque réacteur à une date et une heure (heure locale du
+   * navigateur, comme getSnapshotForDateTime). Valeur horaire si l'instant est
+   * dans la fenêtre du fichier horaire, sinon moyenne du jour.
+   * Réacteur absent du résultat = pas de donnée (afficher « Non disponible »).
+   */
+  getProductionSnapshot(date: string, hour: number): Observable<Record<string, ProductionPoint>> {
+    const ts = new Date(`${date}T${hour.toString().padStart(2, '0')}:00:00`).getTime();
+    return combineLatest([this.prodHoraire$, this.prodJour$]).pipe(
+      map(([h, j]) => {
+        const res: Record<string, ProductionPoint> = {};
+        const noms = new Set([...Object.keys(h?.unites ?? {}), ...Object.keys(j?.unites ?? {})]);
+        for (const nom of noms) {
+          const p = this.productionA(h, j, nom, ts);
+          if (p) res[nom] = p;
+        }
+        return res;
+      })
+    );
+  }
+
+  /**
+   * Séries de production par réacteur, avec exactement les mêmes timestamps que
+   * getTimeSeriesForTranches (horaire si ≤ 31 jours, sinon un point par jour à
+   * midi). null = pas de donnée à ce point (trou dans la courbe Highcharts).
+   */
+  getProductionSeriesForTranches(
+    tranches: string[], dateFrom: string, dateTo: string
+  ): Observable<{ tranche: string; series: [number, number | null][] }[]> {
+    return combineLatest([this.prodHoraire$, this.prodJour$]).pipe(
+      map(([h, j]) => {
+        const timestamps = this.buildTimestamps(dateFrom, dateTo);
+        return tranches.map(nom => ({
+          tranche: nom,
+          series: timestamps.map(ts => [ts, this.productionA(h, j, nom, ts)?.mw ?? null] as [number, number | null])
+        }));
+      })
+    );
+  }
+
+  /**
+   * Production totale (parc ou centrale) sur la période. Un point vaut null si
+   * aucun réacteur n'a de donnée ; sinon c'est la somme des réacteurs connus.
+   */
+  getTotalRealProductionSeries(
+    dateFrom: string, dateTo: string, centrale?: string
+  ): Observable<[number, number | null][]> {
+    return combineLatest([this.prodHoraire$, this.prodJour$, this.units$]).pipe(
+      map(([h, j, units]) => {
+        const noms = (units as any[]).filter(u => !centrale || u.centrale === centrale).map(u => u.unit);
+        return this.buildTimestamps(dateFrom, dateTo).map(ts => {
+          let total: number | null = null;
+          for (const nom of noms) {
+            const p = this.productionA(h, j, nom, ts);
+            if (p) total = (total ?? 0) + p.mw;
+          }
+          return [ts, total] as [number, number | null];
+        });
+      })
+    );
+  }
+
+  /**
+   * Valeur horaire si disponible, sinon moyenne du jour de Paris, sinon null.
+   * Une valeur négative (réacteur à l'arrêt qui consomme pour ses auxiliaires)
+   * est affichée 0 ; les totaux annuels de la fiche gardent la valeur nette.
+   */
+  private productionA(
+    h: ProductionHoraireFichier | null, j: ProductionJournaliereFichier | null, nom: string, ts: number
+  ): ProductionPoint | null {
+    const serieH = h?.unites[nom];
+    if (h && serieH) {
+      const i = Math.floor((ts - Date.parse(h.debut_utc)) / (h.pas_s * 1000));
+      const v = i >= 0 && i < serieH.length ? serieH[i] : null;
+      if (v !== null && v !== undefined) return { mw: Math.max(0, v), resolution: 'heure' };
+    }
+    const serieJ = j?.unites[nom];
+    if (j && serieJ) {
+      const jour = this.jourParis(ts);
+      const i = Math.round((Date.parse(`${jour}T00:00:00Z`) - Date.parse(`${j.debut}T00:00:00Z`)) / 86400000);
+      const v = i >= 0 && i < serieJ.length ? serieJ[i] : null;
+      if (v !== null && v !== undefined) return { mw: Math.max(0, v), resolution: 'jour' };
+    }
+    return null;
+  }
+
+  /** Jour AAAA-MM-JJ à Paris pour un timestamp (le fichier journalier est en jours de Paris). */
+  private jourParis(ts: number): string {
+    // Locale sv-SE : format AAAA-MM-JJ
+    return new Date(ts).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+  }
+
   // ─── Fiche centrale (Groupe 1) ──────────────────────────────────────────────
 
   /**
@@ -523,7 +682,9 @@ export class DatasetService {
             nom,
             sources: {
               caracteristiques: this.parseSource(f.sources?.caracteristiques),
-              indicateurs:      this.parseSource(f.sources?.indicateurs)
+              arret_definitif:  this.parseSource(f.sources?.arret_definitif),
+              indicateurs:      this.parseSource(f.sources?.indicateurs),
+              production:       this.parseSource(f.sources?.production)
             }
           }))
           .sort((a, b) => a.nom.localeCompare(b.nom, 'fr', { numeric: true }));

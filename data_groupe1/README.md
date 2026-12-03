@@ -5,7 +5,7 @@ Ces scripts produisent `src/assets/centrales_infos.json`. Le panneau centrale du
 Trois règles s'appliquent :
 - aucune valeur n'est affichée sans sa source ;
 - une valeur manquante vaut `null` dans le JSON et s'affiche « Non disponible » sur le site, jamais 0 ni une case vide ;
-- on ne touche pas à la courbe de production (Groupe 2).
+- on ne touche pas à la courbe de production de l'histogramme (Groupe 2, tâche T2.3). On prépare seulement la lecture de leurs fichiers pour la carte, le panneau et la fiche (voir « Production réelle RTE »).
 
 ## Commandes
 
@@ -14,6 +14,7 @@ Depuis la racine du projet, avec Python 3, `pandas` et `requests` :
 ```bash
 python data_groupe1/build_correspondance.py   # → data_groupe1/correspondance_reacteurs.csv
 python data_groupe1/build_centrales_infos.py  # → src/assets/centrales_infos.json
+python data_groupe1/build_production.py --csv production_nucleaire.csv  # quand le Groupe 2 a livré son CSV
 ```
 
 L'ordre compte : `build_centrales_infos.py` lit la table de correspondance produite par le premier script.
@@ -27,16 +28,17 @@ Chaque téléchargement est enregistré dans `data_groupe1/cache/`, qui n'est pa
 | `sources_edf.py` | Accès aux sources. `get_caracteristiques_centrales()` lit l'API publique et gère la pagination et le cache. `get_outages()` lit les indisponibilités : par l'API avec le token (`fetch_outages_raw` de `convert.py`), sinon par `donnees_edf.csv`, sinon elle s'arrête avec une erreur claire. Elle renvoie les événements filtrés, la source utilisée et la date de récupération. |
 | `build_correspondance.py` | Rapproche les noms de réacteurs entre `units.json` et l'OpenData EDF, avec une normalisation automatique et un dictionnaire de corrections manuelles. |
 | `correspondance_reacteurs.csv` | Table de correspondance, 59 lignes. |
-| `build_centrales_infos.py` | Construit le JSON, signale les écarts de puissance et prévoit l'emplacement des indicateurs d'arrêts. |
+| `build_centrales_infos.py` | Construit le JSON, signale les écarts de puissance et prévoit l'emplacement des indicateurs d'arrêts. Garde la production annuelle déjà écrite par `build_production.py`. |
+| `build_production.py` | Lit `production_nucleaire.csv` (Groupe 2) et produit les fichiers de production du site, plus la production annuelle de la fiche. Voir « Production réelle RTE ». |
 
 ### Correspondance des noms
 
 Colonnes de `correspondance_reacteurs.csv` :
 
 - `centrale`, `tranche`, `nom_units_json` : noms utilisés par le site, issus de `units.json`.
-- `nom_edf_opendata` : champ `tranche` du jeu OpenData EDF. Il est vide pour FESSENHEIM 1 et 2, qui sont absents de ce jeu.
+- `nom_edf_opendata` : champ `tranche` du jeu OpenData EDF. Il est vide pour FESSENHEIM 1 et 2, qui sont absents de ce jeu. Leurs caractéristiques viennent de `sources/reacteurs_arretes.json`.
 - `unit_name_api_indispo` : champ `unit_name` de l'API indisponibilités. Vérifié le 2026-11-16 : les 59 noms sont identiques à `nom_units_json`. Le script refait cette vérification à chaque exécution quand le token est disponible.
-- `nom_rte_production` : vide, à remplir avec le Groupe 2.
+- `nom_rte_production` : vide, à remplir avec le Groupe 2. `build_production.py --maj-correspondance` la remplit avec les rapprochements trouvés ; une valeur saisie à la main est prioritaire.
 
 Les corrections manuelles traitent la lettre de site que seule l'OpenData EDF utilise : `CHINON B n`, `CHOOZ B n` et `ST-LAURENT B n`. Tout le reste se rapproche automatiquement : majuscules, accents retirés, tirets remplacés par des espaces, articles du type « (LE) » retirés.
 
@@ -96,7 +98,9 @@ Champs par réacteur :
 | `arrets_par_an` | API indisponibilités EDF (token) | `{"2024": 3, …}` : nombre d'arrêts ayant au moins une partie dans l'année (voir la méthode plus bas) |
 | `jours_arret` | API indisponibilités EDF | `{"2024": {"planned": 80.0, "fortuitous": 1.0, "total": 81.0}, …}` |
 | `planifie_futur` | API indisponibilités EDF | Arrêts publiés à venir : `[{"type", "debut", "fin", "jours"}]` |
-| `arret_definitif` | API indisponibilités EDF | Date de mise à l'arrêt définitive (Fessenheim), sinon `null` |
+| `statut` | Calculé | `"arrêté définitivement"` si `date_arret_definitif` est renseignée, sinon `"en service"` |
+| `date_arret_definitif` | `sources/reacteurs_arretes.json` (décret) | Date de l'arrêt définitif, `null` pour les réacteurs en service |
+| `sources.arret_definitif` | | Source de la date d'arrêt (décret), `null` pour les réacteurs en service |
 | `sources.indicateurs` | | « Calcul P17 à partir des indisponibilités EDF (… — URL), récupéré le AAAA-MM-JJ » |
 
 La clé `_meta_indicateurs` décrit le calcul. Elle contient :
@@ -121,7 +125,24 @@ La clé `_meta_indicateurs` décrit le calcul. Elle contient :
 5. **Découpage par année :** au 1er janvier à 00:00, heure de Paris. Un arrêt à cheval sur deux années compte une fois dans chacune.
 6. **Passé et futur :** ce qui précède la date de calcul va dans les années. La suite va dans `planifie_futur`.
 7. **Années couvertes :** de 2015 jusqu'à l'année en cours, qui est partielle. Les premières publications datent du 2014-12-16. Un réacteur récent commence à l'année de sa première indisponibilité (FLAMANVILLE 3 : 2024).
-8. **Arrêt définitif :** une indisponibilité qui se termine après 2090 est traitée comme une mise à l'arrêt définitive. C'est le cas de Fessenheim, dont la fin est publiée au 2099-12-31. Le calcul s'arrête à cette date, sans arrêt futur ni année ultérieure.
+8. **Arrêt définitif :** une indisponibilité qui se termine après 2090 est traitée comme une mise à l'arrêt définitive. C'est le cas de Fessenheim, dont la fin est publiée au 2099-12-31. Le calcul s'arrête à cette date, sans arrêt futur ni année ultérieure. Le script compare cette date à `date_arret_definitif` (fichier des réacteurs arrêtés) et affiche un avertissement si elles diffèrent. Au 2026-11-16, elles concordent : 2020-02-22 et 2020-06-30.
+
+### Réacteurs arrêtés absents de l'OpenData EDF (`sources/reacteurs_arretes.json`)
+
+Le jeu OpenData EDF ne contient que les réacteurs en service. Pour FESSENHEIM 1 et 2, les caractéristiques viennent d'un fichier **saisi à la main et versionné**, `data_groupe1/sources/reacteurs_arretes.json`. Sa clé `_sources` contient la source de chaque type de valeur.
+
+- **Utilisation :** le fichier ne sert que pour les réacteurs **absents** de l'OpenData EDF, et ne remplit que les champs encore vides. Une valeur EDF n'est jamais écrasée.
+- **Sources :**
+  - caractéristiques : AIEA, Power Reactor Information System (PRIS). C'est la source citée dans `sources.caracteristiques` de ces réacteurs ;
+  - date d'arrêt définitif : décret n° 2020-129 du 18 février 2020 (Légifrance), cité dans `sources.arret_definitif`.
+- **Champs restés `null` :** `puissance_min_conception_mw` et `reserve_secondaire_max_mw`, faute de source.
+- **Définition des dates :**
+  - `date_mise_en_service` désigne, pour les réacteurs EDF, la **date de mise en service industrielle**. Pour les réacteurs du fichier, c'est la **date de mise en service commerciale** de PRIS (*commercial operation*). Ces deux notions sont proches mais ne viennent pas de la même source, et le panneau les affiche sous le même libellé.
+  - `date_arret_definitif` est la date d'arrêt définitif retenue par le décret : 22/02/2020 pour le réacteur 1, 30/06/2020 pour le réacteur 2.
+- **Palier :** il est écrit « REP 900 (CP0) », plus précis que le « REP 900 » tiré des données EDF.
+- **Vérification au 2026-11-16 :**
+  - le décret et ses deux dates sont confirmés sur Légifrance ;
+  - les liens PRIS `ReactorDetails.aspx?current=163/164` redirigent vers l'accueil du nouveau site PRIS, qui ne se lit qu'en JavaScript. Les valeurs ont été recoupées avec la base de la World Nuclear Association, qui cite PRIS : 880 MWe nets, mise en service commerciale le 1978-01-01 et le 1978-04-01.
 9. **Contrôle :** si un total annuel dépasse la durée de l'année (365 ou 366 jours), le script s'arrête sans écrire le fichier.
 
 Champs de `_centrales` :
@@ -134,7 +155,7 @@ Champs de `_centrales` :
 
 ### Valeurs `null` connues (état au 2026-11-16)
 
-- **FESSENHEIM 1 et 2 :** tous les champs sont `null` sauf `centrale`, car ils sont absents du jeu EDF (centrale arrêtée). Côté `_centrales`, FESSENHEIM n'a que `nb_tranches = 2`.
+- **FESSENHEIM 1 et 2 :** `puissance_min_conception_mw` et `reserve_secondaire_max_mw` sont `null`. Les autres caractéristiques viennent du fichier des réacteurs arrêtés (PRIS). Côté `_centrales.FESSENHEIM`, la puissance installée (1 760 MW) et la première mise en service (1978-01-01) sont renseignées, mais la réserve secondaire reste `null`.
 - **FLAMANVILLE 3 :** `puissance_min_conception_mw` et `reserve_secondaire_max_mw` sont `null`, car le jeu EDF ne les renseigne pas. Par conséquent, `_centrales.FLAMANVILLE.reserve_secondaire_max_mw` est aussi `null`.
 - **Tous les réacteurs :** `co2_t_par_an` est `null`.
 - **Indicateurs d'arrêts :** ils sont calculés pour les 59 réacteurs. Une année hors de la plage couverte par un réacteur n'a pas de valeur, et le site affiche alors « Non disponible ».
@@ -153,11 +174,74 @@ La puissance installée EDF diffère du nominal de `units.json` pour 10 réacteu
 | TRICASTIN 3 | 944 | 915 |
 | FLAMANVILLE 3 | 1600 | 1620 |
 
+## Production réelle RTE (Groupe 2)
+
+Le Groupe 2 livre `production_nucleaire.csv` (livrable D2.2). `build_production.py` le transforme en fichiers que le site sait lire. Tant que ces fichiers n'existent pas, le site s'affiche exactement comme avant.
+
+### Format attendu du CSV
+
+| Colonne | Contenu |
+|---|---|
+| `unit_name` | Nom du groupe chez RTE (ex. `BUGEY 2`) |
+| `datetime_utc` | Début du pas de temps en UTC (ex. `2025-01-01T00:00:00Z`) |
+| `production_mw` | Production moyenne sur le pas de temps, en MW |
+
+Le séparateur peut être `,` ou `;`. Le pas peut être de 15 min, 30 min ou 1 h : tout est ramené à une moyenne horaire. Un pas plus long qu'une heure est refusé. Le CSV n'est pas versionné (`.gitignore`), car il est trop lourd.
+
+```csv
+unit_name,datetime_utc,production_mw
+BUGEY 2,2025-01-01T00:00:00Z,880.5
+BUGEY 2,2025-01-01T01:00:00Z,881.0
+```
+
+### Rapprochement des noms
+
+Pour chaque `unit_name`, dans cet ordre :
+1. la colonne `nom_rte_production` de `correspondance_reacteurs.csv`, si elle est remplie ;
+2. le nom de `units.json` ou le nom OpenData EDF, après la même normalisation que `build_correspondance.py` (`CHINON B 1` et `ST-LAURENT B 1` sont donc reconnus).
+
+Les noms non rapprochés sont listés puis ignorés. Si deux noms RTE tombent sur le même réacteur, le script s'arrête sans rien écrire.
+
+### Fichiers produits
+
+| Fichier | Contenu | Utilisé par |
+|---|---|---|
+| `src/assets/production_horaire.json` | Un point par heure sur les 62 derniers jours du CSV (`--jours-horaire` pour changer) | Carte (info-bulle), panneau centrale |
+| `src/assets/production_journaliere.json` | Moyenne par jour de Paris sur tout l'historique. `null` si moins de la moitié des heures du jour est connue | Dates plus anciennes que la fenêtre horaire |
+| `src/assets/centrales_infos.json` | Ajout de `production_annuelle_mwh`, `production_couverture` et `sources.production` par réacteur, et d'une clé `_meta_production` | Bloc « Production annuelle (RTE) » de la fiche |
+
+Format des deux premiers : `{"_meta": {…}, "debut_utc" (ou "debut"), "pas_s", "unites": {"BUGEY 2": [880, 881, null, …]}}`. Les valeurs sont des MW arrondis ; `null` veut dire « pas de donnée ». Ces fichiers doivent être versionnés, car Vercel ne lance pas Python.
+
+### Calculs
+
+- **Production annuelle :** somme des moyennes horaires de l'année de Paris, en MWh. C'est la valeur nette : les petites valeurs négatives (consommation des auxiliaires à l'arrêt) sont gardées.
+- **Couverture :** heures connues / heures de l'année. Le site affiche « N % des heures » sous 99,5 %, et choisit par défaut la dernière année couverte à 95 % au moins.
+- **Affichage instantané :** valeur horaire si l'instant est dans la fenêtre horaire, sinon moyenne du jour (signalée « moyenne du jour »). Une valeur négative s'affiche 0.
+
+### Contrôles signalés (données gardées)
+
+- lignes illisibles et doublons (même réacteur, même instant : la dernière ligne est gardée) ;
+- valeurs négatives ;
+- production au-dessus de 110 % de la puissance nominale de `units.json`.
+
+### Côté site (`dataset.service.ts`)
+
+Le service expose de quoi brancher la courbe de l'histogramme (T2.3), avec les mêmes timestamps que les courbes de disponibilité :
+- `hasProduction()` et `getProductionMeta()` ;
+- `getProductionSnapshot(date, heure)` : production par réacteur à un instant ;
+- `getProductionSeriesForTranches(tranches, du, au)` : séries par réacteur, `null` là où il n'y a pas de donnée ;
+- `getTotalRealProductionSeries(du, au, centrale?)` : total du parc ou d'une centrale.
+
+### Test
+
+Le script et l'affichage ont été testés le 2026-12-03 avec un CSV **synthétique** (valeurs aléatoires autour du nominal, deux alias de noms RTE, un nom inconnu, des doublons). Aucun fichier de test n'est versionné.
+
 ## Questions ouvertes
 
 1. **Unité de la réserve secondaire.** Le jeu EDF ne précise pas l'unité de `reserve_secondaire_maximale`. On suppose des MW, d'où le nom `reserve_secondaire_max_mw`. Il faut le confirmer dans la documentation du jeu ou auprès d'EDF avant de l'afficher avec une unité.
-2. **CO2 par an :** la source reste à définir.
+2. **CO2 par an :** il manque un facteur d'émission sourcé (gCO2/kWh, cycle de vie). La production annuelle est prête dans `production_annuelle_mwh` dès que le CSV du Groupe 2 est livré : CO2 = facteur × production.
 3. **Écarts de puissance :** il faut choisir la valeur de référence pour le site entre OpenData EDF et le nominal de l'API indisponibilités.
 4. **Fraîcheur de l'API :** au 2026-11-16, la dernière publication date du 2026-05-07. Les arrêts fortuits survenus depuis ne sont pas connus, donc 2026 est incomplète. À signaler sur le site ou à vérifier avec EDF.
 5. **Définition d'un arrêt :** on compte aujourd'hui l'indisponibilité totale uniquement. Faut-il aussi compter les fortes réductions de puissance ?
 6. **Versions dans `convert.py` :** `convert.py`, utilisé pour la carte, dédoublonne sur le `publication_id` brut. Il garde donc les anciennes versions des publications, soit 4 179 enregistrements concernés. À corriger en accord avec le Groupe 2, car la carte en dépend.
+7. **Format du CSV de production :** à confirmer avec le Groupe 2 : noms RTE exacts, pas de temps, UTC, et période couverte (le livrable D2.2 était prévu le 3 décembre).

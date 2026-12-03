@@ -376,6 +376,21 @@
   }
 }
 
+.fiche-arret {
+  margin: -4px 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+
+  a {
+    margin-left: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #3e4bff;
+    text-decoration: underline;
+  }
+}
+
 .fiche-partiel {
   margin: 0;
   font-size: 13px;
@@ -418,4 +433,28 @@
   .header-content h3 {
     font-size: 22px;
   }
+}
+// ─── Production réelle RTE (Groupe 2) ───────────────────────────────────────
+.production-total {
+  margin: -8px 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0b7a4b;
+}
+
+.production-jour {
+  font-weight: 400;
+  color: #5f6b7a;
+  margin-left: 4px;
+}
+
+.production-tranche {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #0b7a4b;
+}
+
+.fiche-partiel-inline {
+  color: #8a5a00;
+  font-size: 12px;
 }

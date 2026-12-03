@@ -28,6 +28,12 @@
           {{ calculateTotalPower() | number:'1.0-0':translate.currentLang }} {{ 'CENTRALE.MW' | translate }}
         </div>
       </div>
+      <!-- Production réelle RTE (Groupe 2) : ligne affichée seulement si les fichiers existent -->
+      <div class="production-total" *ngIf="production && additionalData">
+        {{ 'CENTRALE.PRODUCTION' | translate }}
+        <ng-container *ngTemplateOutlet="mw; context: { $implicit: totalProduction() }"></ng-container>
+        <span class="production-jour" *ngIf="productionJournaliere()">({{ 'CENTRALE.PRODUCTION_DAILY' | translate }})</span>
+      </div>
 
       <div *ngIf="additionalData; else loading" class="data-list">
         <div class="tranche-item" *ngFor="let centrale of additionalData" (click)="goToHistogram(centrale.tranche)">
@@ -37,6 +43,10 @@
           </div>
           <div class="power-bar">
             <div class="power-fill" [style.width]="calculatePowerPercentage(centrale.puissance_disponible) + '%'"></div>
+          </div>
+          <div class="production-tranche" *ngIf="production">
+            {{ 'CENTRALE.PRODUCTION' | translate }}
+            <ng-container *ngTemplateOutlet="mw; context: { $implicit: production[centrale.tranche]?.mw }"></ng-container>
           </div>
         </div>
       </div>
@@ -108,6 +118,13 @@
               <div class="tranche-info">
                 <span class="tranche-name">{{ t.nom }}</span>
               </div>
+              <!-- Réacteur arrêté : date d'arrêt définitif, avec sa propre source (décret) -->
+              <p class="fiche-arret" *ngIf="t.date_arret_definitif">
+                {{ 'CENTRALE.FICHE.SHUTDOWN_ON' | translate:{ date: (t.date_arret_definitif | date:formatDateCourt():undefined:translate.currentLang) } }}
+                <a *ngIf="t.sources.arret_definitif?.url" [href]="t.sources.arret_definitif?.url"
+                   target="_blank" rel="noopener noreferrer" [title]="t.sources.arret_definitif?.texte">
+                  {{ 'CENTRALE.FICHE.SOURCE' | translate }}</a>
+              </p>
               <dl class="fiche-grid">
                 <div class="fiche-row">
                   <dt>{{ 'CENTRALE.FICHE.INSTALLED_POWER' | translate }}</dt>
@@ -174,6 +191,34 @@
           </dl>
           <p class="fiche-methode">{{ 'CENTRALE.FICHE.OUTAGES_METHOD' | translate }}</p>
           <ng-container *ngTemplateOutlet="source; context: { $implicit: sourceArrets() }"></ng-container>
+        </div>
+
+        <!-- Production annuelle RTE (Groupe 2) : bloc affiché seulement quand build_production.py a tourné -->
+        <div class="fiche-bloc" *ngIf="anneesProduction().length">
+          <div class="fiche-bloc-header">
+            <h5 class="fiche-bloc-titre">{{ 'CENTRALE.FICHE.PRODUCTION' | translate }}</h5>
+            <label class="fiche-annee">
+              {{ 'CENTRALE.FICHE.YEAR' | translate }}
+              <select (change)="onAnneeProduction($event)">
+                <option *ngFor="let a of anneesProduction()" [value]="a" [selected]="a === anneeProduction">{{ a }}</option>
+              </select>
+            </label>
+          </div>
+          <dl class="fiche-grid">
+            <div class="fiche-row" *ngFor="let t of infos.tranches; trackBy: trackTranche">
+              <dt>{{ t.nom }}</dt>
+              <dd>
+                <ng-container *ngIf="estConnue(productionGWh(t, anneeProduction)); else nd">
+                  {{ productionGWh(t, anneeProduction) | number:'1.0-0':translate.currentLang }} {{ 'CENTRALE.FICHE.PRODUCTION_UNIT' | translate }}
+                  <span class="fiche-partiel-inline" *ngIf="couverturePartielle(t, anneeProduction) as pct">
+                    ({{ 'CENTRALE.FICHE.PRODUCTION_PARTIAL' | translate:{ pct: pct } }})
+                  </span>
+                </ng-container>
+              </dd>
+            </div>
+          </dl>
+          <p class="fiche-methode">{{ 'CENTRALE.FICHE.PRODUCTION_METHOD' | translate }}</p>
+          <ng-container *ngTemplateOutlet="source; context: { $implicit: sourceProduction() }"></ng-container>
         </div>
       </div>
     </div>
