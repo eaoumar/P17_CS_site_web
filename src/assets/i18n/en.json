@@ -11,7 +11,7 @@
       "TIME_LABEL": "Time",
       "LOADING_MESSAGE": "Loading data...",
       "HOUR_LABEL": "Hour",
-      "HISTORICAL_NOTE": "Historical data — daily resolution (noon)"
+      "HISTORICAL_NOTE": "Historical data - daily resolution (noon)"
     },
     "HISTOGRAM": {
       "CENTRALE_LABEL": "Nuclear site",
@@ -28,17 +28,17 @@
       "DATE_FROM": "From",
       "DATE_TO": "To",
       "FULL_PERIOD": "Full period",
-      "TOTAL_MODE_TITLE": "Total nuclear output — France",
+      "TOTAL_MODE_TITLE": "Total nuclear output - France",
       "TOTAL_MODE_SUBTITLE": "Select a plant and a unit to display detailed data",
       "TRANCHES_SELECTED": "units selected",
       "EXPORT_CSV": "Export CSV",
-      "NOTE_HOURLY": "Hourly resolution — range ≤ 31 days: ideal for real-time monitoring.",
-      "NOTE_DAILY": "Daily resolution — range > 31 days: overview of long-term trends.",
+      "NOTE_HOURLY": "Hourly resolution - range ≤ 31 days: ideal for real-time monitoring.",
+      "NOTE_DAILY": "Daily resolution - range > 31 days: overview of long-term trends.",
       "NOMINAL_LABEL": "Nominal power",
-      "TOTAL_CHART_TITLE": "Total nuclear availability — France",
+      "TOTAL_CHART_TITLE": "Total nuclear availability - France",
       "TOTAL_CHART_SUBTITLE": "Cumulative available power of all units (MW)",
       "TOTAL_SERIES_NAME": "Total power (MW)",
-      "CENTRALE_CHART_TITLE": "Total output — {{centrale}}",
+      "CENTRALE_CHART_TITLE": "Total output - {{centrale}}",
       "CENTRALE_CHART_SUBTITLE": "Cumulative available power of all units at the site (MW)",
       "CENTRALE_SERIES_NAME": "Total power {{centrale}} (MW)",
       "EXPORT_CSV": "Export as CSV",
@@ -90,7 +90,7 @@
       "STAT_REACTORS": "Reactors in operation",
       "STAT_DATE": "Last update date",
       "MAP_TITLE": "Interactive nuclear fleet map",
-      "MAP_DESC": "Visualize the availability of each French nuclear power plant at a specific date and time — present, past and forecast data over a rolling year.",
+      "MAP_DESC": "Visualize the availability of each French nuclear power plant at a specific date and time - present, past and forecast data over a rolling year.",
       "MAP_TIP1": "Select a date and adjust the hour slider",
       "MAP_TIP2": "Click on a plant to display its units",
       "MAP_TIP3": "Plants with 0 MW available are shown in orange",
@@ -114,8 +114,8 @@
     "APP": {
       "FOOTER_ABOUT_BTN": "About the project",
       "FOOTER_CONTACT_BTN": "Contact us",
-      "FOOTER_BOTTOM": "CentraleSupélec Web Project — 2026",
-      "FOOTER_BRAND_DESC": "Academic dashboard on the availability of the French nuclear fleet — CentraleSupélec project.",
+      "FOOTER_BOTTOM": "CentraleSupélec Web Project - 2026",
+      "FOOTER_BRAND_DESC": "Academic dashboard on the availability of the French nuclear fleet - CentraleSupélec project.",
       "FOOTER_COL1_TITLE": "About",
       "FOOTER_COL2_TITLE": "Resources",
       "FOOTER_LEGAL_ABOUT": "Legal notice",
@@ -147,7 +147,7 @@
       "CONTACT_SEND": "Send message",
       "CONTACT_SUCCESS": "Message sent! We will get back to you as soon as possible.",
       "CONTACT_CLOSE": "Close",
-      "ABOUT_S5_TITLE": "Disclaimer — EDF Open Data",
+      "ABOUT_S5_TITLE": "Disclaimer - EDF Open Data",
       "ABOUT_S5_P1": "This website, <strong>French Nuclear Fleet Dashboard</strong>, was designed by its publisher, <strong>the students of Project P17 CentraleSupélec (class of 2028)</strong>, using datasets from the EDF group's open data portal (<a href=\"https://opendata.edf.fr\" target=\"_blank\" class=\"modal-link\">opendata.edf.fr</a>), freely accessible under the terms of the applicable licence.",
       "ABOUT_S5_P2": "The students of Project P17 CentraleSupélec (class of 2028) are solely responsible for the selection, processing, re-use and exploitation of this data, as well as for the content, analyses and results derived therefrom, independently of EDF."
     },
@@ -201,7 +201,7 @@
       "FISSION": {
         "TITLE": "Nuclear fission: the spark behind it all",
         "LEAD": "A nuclear power plant works like a <strong>giant kettle</strong>. But instead of a gas burner, it uses the <strong>heat released by uranium fission</strong>.",
-        "TEXT": "Fission is the splitting of a heavy atom (uranium-235) into two smaller atoms, triggered by a neutron impact. This reaction releases <strong>a colossal amount of energy</strong> as heat, along with 2 to 3 new neutrons that in turn trigger more fissions — this is the <strong>chain reaction</strong>.",
+        "TEXT": "Fission is the splitting of a heavy atom (uranium-235) into two smaller atoms, triggered by a neutron impact. This reaction releases <strong>a colossal amount of energy</strong> as heat, along with 2 to 3 new neutrons that in turn trigger more fissions - this is the <strong>chain reaction</strong>.",
         "INFO_BOX": "<strong>By the numbers:</strong> 1 kg of fissioned uranium releases as much energy as burning <strong>2,700 tonnes of coal</strong>.",
         "DIAGRAM_CAPTION": "Simplified diagram of uranium-235 fission",
         "SVG_ATOM": "heavy atom",
@@ -220,12 +220,12 @@
         "STEP3_TITLE": "Steam generator",
         "STEP3_DESC": "The heat is transferred to a <strong>secondary circuit</strong> (non-radioactive) which turns into steam.",
         "STEP4_TITLE": "Turbine",
-        "STEP4_DESC": "The steam spins a <strong>turbine</strong> at high speed — heat → mechanical energy.",
+        "STEP4_DESC": "The steam spins a <strong>turbine</strong> at high speed - heat → mechanical energy.",
         "STEP5_TITLE": "Generator",
-        "STEP5_DESC": "The turbine drives an <strong>alternator</strong> — mechanical energy → electricity.",
+        "STEP5_DESC": "The turbine drives an <strong>alternator</strong> - mechanical energy → electricity.",
         "STEP6_TITLE": "Transformer",
         "STEP6_DESC": "The voltage is raised to <strong>400,000 V</strong> for long-distance transmission with minimal losses.",
-        "COOLING": "<strong>What about the cooling towers?</strong> The steam that drove the turbine is cooled in a condenser. The white vapour visible above the towers is not smoke — it is <strong>purified water vapour, completely harmless</strong>."
+        "COOLING": "<strong>What about the cooling towers?</strong> The steam that drove the turbine is cooled in a condenser. The white vapour visible above the towers is not smoke - it is <strong>purified water vapour, completely harmless</strong>."
       },
       "CIRCUITS": {
         "TITLE": "The 3 circuits of a PWR plant",
@@ -257,7 +257,7 @@
         "CONN3": "Local\ntransformer",
         "NODE4_LABEL": "Your home",
         "NODE4_ACTOR": "Consumer",
-        "INFO_BOX": "<strong>Why step up to 400,000 V?</strong> The higher the voltage, the lower the losses in the cables. Transmitting electricity at very high voltage <strong>divides losses by thousands</strong> over long distances — essential for connecting plants to distant cities."
+        "INFO_BOX": "<strong>Why step up to 400,000 V?</strong> The higher the voltage, the lower the losses in the cables. Transmitting electricity at very high voltage <strong>divides losses by thousands</strong> over long distances - essential for connecting plants to distant cities."
       },
       "CHIFFRES": {
         "TITLE": "Nuclear energy in France by the numbers",

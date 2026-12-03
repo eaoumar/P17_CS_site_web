@@ -11,7 +11,7 @@
       "TIME_LABEL": "Heure",
       "LOADING_MESSAGE": "Chargement des données...",
       "HOUR_LABEL": "Heure",
-      "HISTORICAL_NOTE": "Données historiques — résolution journalière (midi)"
+      "HISTORICAL_NOTE": "Données historiques - résolution journalière (midi)"
     },
     "HISTOGRAM": {
       "CENTRALE_LABEL": "Site nucléaire",
@@ -28,17 +28,17 @@
       "DATE_FROM": "Du",
       "DATE_TO": "Au",
       "FULL_PERIOD": "Toute la période",
-      "TOTAL_MODE_TITLE": "Production nucléaire totale — France",
+      "TOTAL_MODE_TITLE": "Production nucléaire totale - France",
       "TOTAL_MODE_SUBTITLE": "Sélectionnez une centrale et une tranche pour afficher les données détaillées",
       "TRANCHES_SELECTED": "tranches sélectionnées",
       "EXPORT_CSV": "Exporter CSV",
-      "NOTE_HOURLY": "Résolution horaire — plage ≤ 31 jours : idéal pour suivre l'évolution en temps réel.",
-      "NOTE_DAILY": "Résolution journalière — plage > 31 jours : vue d'ensemble de l'évolution long terme.",
+      "NOTE_HOURLY": "Résolution horaire - plage ≤ 31 jours : idéal pour suivre l'évolution en temps réel.",
+      "NOTE_DAILY": "Résolution journalière - plage > 31 jours : vue d'ensemble de l'évolution long terme.",
       "NOMINAL_LABEL": "Puissance nominale",
-      "TOTAL_CHART_TITLE": "Disponibilité nucléaire totale — France",
+      "TOTAL_CHART_TITLE": "Disponibilité nucléaire totale - France",
       "TOTAL_CHART_SUBTITLE": "Puissance disponible cumulée de toutes les tranches (MW)",
       "TOTAL_SERIES_NAME": "Puissance totale (MW)",
-      "CENTRALE_CHART_TITLE": "Production totale — {{centrale}}",
+      "CENTRALE_CHART_TITLE": "Production totale - {{centrale}}",
       "CENTRALE_CHART_SUBTITLE": "Puissance disponible cumulée de toutes les tranches du site (MW)",
       "CENTRALE_SERIES_NAME": "Puissance totale {{centrale}} (MW)",
       "EXPORT_CSV": "Exporter en CSV",
@@ -90,7 +90,7 @@
       "STAT_REACTORS": "Réacteurs en fonctionnement",
       "STAT_DATE": "Dernière date de mise à jour",
       "MAP_TITLE": "Carte interactive du parc nucléaire",
-      "MAP_DESC": "Visualisez la disponibilité de chaque centrale nucléaire française à une date et une heure précises — données présentes, passées et prévisionnelles sur une année glissante.",
+      "MAP_DESC": "Visualisez la disponibilité de chaque centrale nucléaire française à une date et une heure précises - données présentes, passées et prévisionnelles sur une année glissante.",
       "MAP_TIP1": "Sélectionnez une date et ajustez le curseur horaire",
       "MAP_TIP2": "Cliquez sur une centrale pour afficher ses tranches",
       "MAP_TIP3": "Les centrales à 0 MW disponible sont affichées en orange",
@@ -114,8 +114,8 @@
     "APP": {
       "FOOTER_ABOUT_BTN": "À propos du projet",
       "FOOTER_CONTACT_BTN": "Nous contacter",
-      "FOOTER_BOTTOM": "Projet Web CentraleSupélec — 2026",
-      "FOOTER_BRAND_DESC": "Tableau de bord académique sur la disponibilité du parc nucléaire français — Projet CentraleSupélec.",
+      "FOOTER_BOTTOM": "Projet Web CentraleSupélec - 2026",
+      "FOOTER_BRAND_DESC": "Tableau de bord académique sur la disponibilité du parc nucléaire français - Projet CentraleSupélec.",
       "FOOTER_COL1_TITLE": "À propos",
       "FOOTER_COL2_TITLE": "Ressources",
       "FOOTER_LEGAL_ABOUT": "Mentions légales",
@@ -147,7 +147,7 @@
       "CONTACT_SEND": "Envoyer le message",
       "CONTACT_SUCCESS": "Message envoyé ! Nous vous répondrons dans les meilleurs délais.",
       "CONTACT_CLOSE": "Fermer",
-      "ABOUT_S5_TITLE": "Avertissement — Données EDF Open Data",
+      "ABOUT_S5_TITLE": "Avertissement - Données EDF Open Data",
       "ABOUT_S5_P1": "Le présent site <strong>Tableau de bord du parc nucléaire français</strong> a été conçu par son éditeur, <strong>les étudiants du Projet P17 CentraleSupélec (promotion 2028)</strong>, à partir de jeux de données issus du portail open data du groupe EDF (<a href=\"https://opendata.edf.fr\" target=\"_blank\" class=\"modal-link\">opendata.edf.fr</a>), librement accessibles conformément aux conditions de la licence applicable.",
       "ABOUT_S5_P2": "Les étudiants du Projet P17 CentraleSupélec (promotion 2028) sont seuls responsables de la sélection, du traitement, de la réutilisation et de l'exploitation de ces données, ainsi que des contenus, analyses et résultats qui en sont issus, indépendamment d'EDF."
     },
@@ -220,9 +220,9 @@
         "STEP3_TITLE": "Générateur de vapeur",
         "STEP3_DESC": "La chaleur est transmise à un <strong>circuit secondaire</strong> (non radioactif) qui se transforme en vapeur.",
         "STEP4_TITLE": "Turbine",
-        "STEP4_DESC": "La vapeur fait tourner une <strong>turbine</strong> à grande vitesse — chaleur → énergie mécanique.",
+        "STEP4_DESC": "La vapeur fait tourner une <strong>turbine</strong> à grande vitesse - chaleur → énergie mécanique.",
         "STEP5_TITLE": "Alternateur",
-        "STEP5_DESC": "La turbine entraîne un <strong>alternateur</strong> — énergie mécanique → électricité.",
+        "STEP5_DESC": "La turbine entraîne un <strong>alternateur</strong> - énergie mécanique → électricité.",
         "STEP6_TITLE": "Transformateur",
         "STEP6_DESC": "La tension est élevée à <strong>400 000 V</strong> pour un transport sur de longues distances avec peu de pertes.",
         "COOLING": "<strong>Et les tours de refroidissement ?</strong> La vapeur qui a fait tourner la turbine est refroidie dans un condenseur. La vapeur blanche visible au-dessus des tours n'est pas de la fumée : c'est de la <strong>vapeur d'eau purifiée, totalement inoffensive</strong>."
@@ -257,7 +257,7 @@
         "CONN3": "Transformateur\nde quartier",
         "NODE4_LABEL": "Chez vous",
         "NODE4_ACTOR": "Consommateur",
-        "INFO_BOX": "<strong>Pourquoi monter à 400 000 V ?</strong> Plus la tension est haute, plus les pertes dans les câbles sont faibles. Transporter de l'électricité à très haute tension permet de <strong>diviser les pertes par des milliers</strong> sur de longues distances — indispensable pour relier les centrales aux villes éloignées."
+        "INFO_BOX": "<strong>Pourquoi monter à 400 000 V ?</strong> Plus la tension est haute, plus les pertes dans les câbles sont faibles. Transporter de l'électricité à très haute tension permet de <strong>diviser les pertes par des milliers</strong> sur de longues distances - indispensable pour relier les centrales aux villes éloignées."
       },
       "CHIFFRES": {
         "TITLE": "Le nucléaire en France en chiffres",
