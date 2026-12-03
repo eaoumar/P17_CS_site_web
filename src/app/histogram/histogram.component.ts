@@ -10,6 +10,8 @@
 //     d'une ou plusieurs tranches sélectionnées par l'utilisateur.
 //     · 1 tranche → area chart (même style que le mode total).
 //     · 2+ tranches → multi-séries lignes avec légende (comparaison).
+//     Avec 1 seule tranche, la production réelle RTE (Groupe 2) est
+//     ajoutée en ligne pleine si les fichiers de production existent.
 //
 // Persistance d'état via query params :
 //   ?centrale=BUGEY&tranche=T1,T2&dateFrom=2025-08-01&dateTo=2025-09-30
@@ -17,7 +19,7 @@
 // ============================================================
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Subscription } from 'rxjs';
+import { Subscription, combineLatest, of } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import * as Highcharts from 'highcharts';
 import { HighchartsChartModule } from 'highcharts-angular';
@@ -109,6 +111,8 @@ export class HistogramComponent implements OnInit, OnDestroy {
   private totalSeries:    [number, number][]  = [];
   private nominalSeries:  [number, number][] = [];
   private tranchesData:   { tranche: string; series: [number, number][]; nominal: number }[] = [];
+  // Production réelle RTE de la tranche affichée seule (null = pas de courbe).
+  private productionSeries: [number, number | null][] | null = null;
 
   // ─── Highcharts ──────────────────────────────────────────────────────────
 
@@ -358,9 +362,20 @@ export class HistogramComponent implements OnInit, OnDestroy {
 
     const from2 = this.dateFrom || this.minDate;
     const to2   = this.dateTo   || this.maxDate;
-    this.chartSub = this.datasetService.getTimeSeriesForTranches(this.selectedTranches, from2, to2).subscribe({
-      next: (tranchesData) => {
+    // Production réelle : seulement pour une tranche seule, pour ne pas
+    // surcharger la comparaison. Mêmes timestamps que la disponibilité.
+    const production$ = this.selectedTranches.length === 1
+      ? this.datasetService.getProductionSeriesForTranches(this.selectedTranches, from2, to2)
+      : of(null);
+    this.chartSub = combineLatest([
+      this.datasetService.getTimeSeriesForTranches(this.selectedTranches, from2, to2),
+      production$
+    ]).subscribe({
+      next: ([tranchesData, production]) => {
         this.tranchesData = tranchesData;
+        const serie = production?.[0]?.series;
+        // Sans fichier de production, tous les points valent null : pas de courbe.
+        this.productionSeries = serie && serie.some(([, v]) => v !== null) ? serie : null;
         this.afficherDonneesTranches();
         setTimeout(() => { this.isChartLoading = false; }, 0);
       },
@@ -444,6 +459,20 @@ export class HistogramComponent implements OnInit, OnDestroy {
         } as Highcharts.SeriesLineOptions;
       });
 
+    // Production réelle RTE (Groupe 2), tranche seule uniquement.
+    // Les trous (null) restent des trous : aucune valeur n'est inventée.
+    const productionLine: Highcharts.SeriesOptionsType[] = isSingle && this.productionSeries
+      ? [{
+          type:      'line',
+          name:      this.translate.instant('HISTOGRAM.PRODUCTION_LABEL'),
+          data:      this.productionSeries,
+          color:     '#16A34A',
+          lineWidth: 2,
+          marker:    { enabled: false },
+          zIndex:    2
+        } as Highcharts.SeriesLineOptions]
+      : [];
+
     this.chartOptions = {
       chart: { zooming: { type: 'x' }, backgroundColor: '#FFFFFF' },
       title:    { text: chartTitle,    style: { color: '#003366', fontWeight: 'bold' } },
@@ -455,7 +484,7 @@ export class HistogramComponent implements OnInit, OnDestroy {
         min: 0
       },
       legend: { enabled: true, itemStyle: { color: '#003366' } },
-      series: [...series, ...nominalSeries],
+      series: [...series, ...nominalSeries, ...productionLine],
       tooltip: {
         xDateFormat:  '%e %B %Y %H:%M',
         shared:       true,

@@ -36,6 +36,7 @@
       "NOTE_HOURLY": "Résolution horaire - plage ≤ 31 jours : idéal pour suivre l'évolution en temps réel.",
       "NOTE_DAILY": "Résolution journalière - plage > 31 jours : vue d'ensemble de l'évolution long terme.",
       "NOMINAL_LABEL": "Puissance nominale",
+      "PRODUCTION_LABEL": "Production réelle (RTE)",
       "TOTAL_CHART_TITLE": "Disponibilité nucléaire totale - France",
       "TOTAL_CHART_SUBTITLE": "Puissance disponible cumulée de toutes les tranches (MW)",
       "TOTAL_SERIES_NAME": "Puissance totale (MW)",
