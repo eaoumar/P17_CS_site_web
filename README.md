@@ -25,7 +25,7 @@ Ce tableau de bord permet de visualiser la **disponibilité des tranches nucléa
 |---|---|
 | **Carte interactive** | Carte Leaflet de la France avec un marqueur par centrale. Clic → panneau de détail des tranches avec barres de puissance. |
 | **Fiche centrale** | Dans le panneau : puissance installée, puissance minimale, mise en service, palier, réserve secondaire, localisation, arrêts par an et jours d'arrêt (prévus / fortuits). Chaque bloc cite sa source ; une valeur manquante s'affiche « Non disponible ». Voir [`data_groupe1/README.md`](data_groupe1/README.md). |
-| **Production réelle RTE** *(prête, en attente des données du Groupe 2)* | Production de chaque tranche dans le panneau et l'info-bulle de la carte, production annuelle dans la fiche. Rien ne s'affiche tant que les fichiers de production ne sont pas générés. |
+| **Production réelle RTE** | Production de chaque tranche dans le panneau et l'info-bulle de la carte, production annuelle dans la fiche, courbe dans l'histogramme quand une seule tranche est affichée. Données livrées par le Groupe 2 (2015 à décembre 2026). |
 | **Graphique historique** | Courbe de disponibilité depuis 2014. Mode total France, total par site, tranche unique ou comparaison multi-tranches. Résolution horaire (≤ 31 jours) ou journalière. |
 | **Chiffres clés** | Bandeau d'accueil avec la puissance totale disponible, le nombre de réacteurs actifs, et la date du dernier relevé. |
 | **Barre de recherche** | Autocomplétion sur les noms de centrales depuis la page d'accueil, navigation directe vers la carte. |
@@ -174,7 +174,7 @@ ancien_git_site_web/
         ├── events.json                  ← Généré par convert.py (non versionné)
         ├── centrales_infos.json         ← Fiche centrale, généré par data_groupe1/
         ├── production_horaire.json      ← Production RTE, généré par data_groupe1/build_production.py
-        ├── production_journaliere.json  ← (idem, absents tant que le Groupe 2 n'a pas livré)
+        ├── production_journaliere.json  ← (idem, moyennes journalières depuis 2015)
         └── units.json                   ← Généré par convert.py (non versionné)
 ```
 

@@ -215,7 +215,7 @@ Format des deux premiers : `{"_meta": {…}, "debut_utc" (ou "debut"), "pas_s", 
 ### Calculs
 
 - **Production annuelle :** somme des moyennes horaires de l'année de Paris, en MWh. C'est la valeur nette : les petites valeurs négatives (consommation des auxiliaires à l'arrêt) sont gardées.
-- **Couverture :** heures connues / heures de l'année. Le site affiche « N % des heures » sous 99,5 %, et choisit par défaut la dernière année couverte à 95 % au moins.
+- **Couverture :** heures connues / heures de service du réacteur dans l'année. Le service va de la première heure publiée par RTE (si elle est postérieure au début du fichier, comme pour FLAMANVILLE 3) jusqu'à la date d'arrêt définitif de la fiche (FESSENHEIM). Les heures hors service ne comptent donc pas comme manquantes. Le site affiche « N % des heures » sous 99,5 %, et choisit par défaut la dernière année couverte à 95 % au moins.
 - **Affichage instantané :** valeur horaire si l'instant est dans la fenêtre horaire, sinon moyenne du jour (signalée « moyenne du jour »). Une valeur négative s'affiche 0.
 
 ### Contrôles signalés (données gardées)
@@ -232,9 +232,17 @@ Le service expose de quoi brancher la courbe de l'histogramme (T2.3), avec les m
 - `getProductionSeriesForTranches(tranches, du, au)` : séries par réacteur, `null` là où il n'y a pas de donnée ;
 - `getTotalRealProductionSeries(du, au, centrale?)` : total du parc ou d'une centrale.
 
-### Test
+### État au 2026-12-07 (CSV livré par le Groupe 2)
 
-Le script et l'affichage ont été testés le 2026-12-03 avec un CSV **synthétique** (valeurs aléatoires autour du nominal, deux alias de noms RTE, un nom inconnu, des doublons). Aucun fichier de test n'est versionné.
+- 5 937 966 lignes, pas horaire, du 2014-12-31 23:00 au 2026-12-02 22:00 (UTC), aucun doublon ni ligne illisible.
+- Les 59 réacteurs sont rapprochés par leur nom exact : la colonne `nom_rte_production` est remplie.
+- FESSENHEIM 1 et 2 s'arrêtent aux dates du décret. FLAMANVILLE 3 commence le 2024-09-01 ; son année 2024 est **négative** (−155 GWh) : c'est la consommation nette pendant les essais, gardée telle quelle.
+- 2026 est partielle (92 % des heures), car les données s'arrêtent au 2 décembre.
+- Totaux du parc par année civile UTC (TWh) : 2015 415,5 · 2016 381,1 · 2017 378,4 · 2018 386,7 · 2019 378,1 · 2020 333,4 · 2021 358,7 · 2022 271,9 · 2023 319,6 · 2024 359,4 · 2025 370,3. Ils sont proches des bilans annuels RTE.
+- Valeurs négatives : 1 081 802 heures, médiane −16 MW, minimum −197 MW (réacteurs à l'arrêt). Affichées 0 sur le site.
+- **Valeurs suspectes, gardées mais à remonter (T2.4) :** 182 heures au-dessus de 110 % du nominal. Elles viennent surtout de GRAVELINES 2 (139 h entre le 2018-06-05 et le 2018-10-15, jusqu'à 1 662 MW pour un réacteur de 910 MW) et de NOGENT 2 (28 h les 26 et 27/12/2018, jusqu'à 1 630 MW). Le reste est fait de pics isolés, dont un à la même heure sur 4 réacteurs (2023-01-08 05:00 UTC).
+
+Le script et l'affichage avaient d'abord été testés avec un CSV synthétique, non versionné.
 
 ## Questions ouvertes
 
@@ -244,4 +252,4 @@ Le script et l'affichage ont été testés le 2026-12-03 avec un CSV **synthéti
 4. **Fraîcheur de l'API :** au 2026-11-16, la dernière publication date du 2026-05-07. Les arrêts fortuits survenus depuis ne sont pas connus, donc 2026 est incomplète. À signaler sur le site ou à vérifier avec EDF.
 5. **Définition d'un arrêt :** on compte aujourd'hui l'indisponibilité totale uniquement. Faut-il aussi compter les fortes réductions de puissance ?
 6. **Versions dans `convert.py` :** `convert.py`, utilisé pour la carte, dédoublonne sur le `publication_id` brut. Il garde donc les anciennes versions des publications, soit 4 179 enregistrements concernés. À corriger en accord avec le Groupe 2, car la carte en dépend.
-7. **Format du CSV de production :** à confirmer avec le Groupe 2 : noms RTE exacts, pas de temps, UTC, et période couverte (le livrable D2.2 était prévu le 3 décembre).
+7. **Valeurs suspectes de production :** GRAVELINES 2 (été 2018) et NOGENT 2 (décembre 2018) dépassent largement leur nominal. À vérifier avec le Groupe 2, puis RTE (voir « État au 2026-12-07 »).

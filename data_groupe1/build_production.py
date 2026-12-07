@@ -139,10 +139,30 @@ def journalier(h: pd.DataFrame):
     return moy
 
 
-def annuel(h: pd.DataFrame):
+def periodes_service(h: pd.DataFrame, arrets: dict):
+    """
+    Période de service de chaque réacteur, pour le calcul de la couverture :
+    - début : première heure publiée par RTE pour ce réacteur, si elle est
+      postérieure au début du fichier (réacteur mis en service en cours de route,
+      ex. FLAMANVILLE 3) ; sinon pas de borne ;
+    - fin : date d'arrêt définitif de la fiche (centrales_infos.json), sinon pas de borne.
+    """
+    debut_fichier = h.index.min()
+    periodes = {}
+    for unit in h.columns:
+        premiere = h[unit].first_valid_index()
+        debut = premiere if premiere is not None and premiere > debut_fichier else None
+        fin = pd.Timestamp(arrets[unit], tz=PARIS) if arrets.get(unit) else None
+        periodes[unit] = (debut, fin)
+    return periodes
+
+
+def annuel(h: pd.DataFrame, periodes: dict):
     """
     Énergie annuelle (MWh) = somme des moyennes horaires, par année de Paris.
-    Couverture = heures connues / heures de l'année (1.0 = année complète).
+    Couverture = heures connues / heures de service du réacteur dans l'année
+    (1.0 = année complète). Les heures avant la mise en service ou après l'arrêt
+    définitif ne comptent pas comme manquantes.
     """
     loc = h.tz_convert(PARIS)
     annee = loc.index.year
@@ -156,9 +176,16 @@ def annuel(h: pd.DataFrame):
                 continue
             debut = pd.Timestamp(year=a, month=1, day=1, tz=PARIS)
             fin = pd.Timestamp(year=a + 1, month=1, day=1, tz=PARIS)
+            service_debut, service_fin = periodes.get(unit, (None, None))
+            if service_debut is not None:
+                debut = max(debut, service_debut)
+            if service_fin is not None:
+                fin = min(fin, service_fin)
             heures_annee = (fin - debut) / pd.Timedelta(hours=1)
+            if heures_annee <= 0:
+                continue
             par_an[str(a)] = int(round(energie.at[a, unit]))
-            couv[str(a)] = round(connues.at[a, unit] / heures_annee, 3)
+            couv[str(a)] = round(min(1.0, connues.at[a, unit] / heures_annee), 3)
         resultat[unit] = (par_an or None, couv or None)
     return resultat
 
@@ -259,7 +286,16 @@ def main(argv=None) -> int:
     debut_h = max(h.index.min(), fin - pd.Timedelta(days=args.jours_horaire) + pd.Timedelta(hours=1))
     hh = h.loc[debut_h:]
     j = journalier(h)
-    an = annuel(h)
+
+    infos_path = args.sortie / "centrales_infos.json"
+    if not infos_path.exists() and args.sortie != ASSETS:
+        infos_path = ASSETS / "centrales_infos.json"
+    infos = None
+    if infos_path.exists():
+        with open(infos_path, encoding="utf-8") as f:
+            infos = json.load(f)
+    arrets = {n: f.get("date_arret_definitif") for n, f in (infos or {}).items() if not n.startswith("_")}
+    an = annuel(h, periodes_service(h, arrets))
 
     genere_le = datetime.now(PARIS).isoformat(timespec="minutes")
     meta = {
@@ -286,20 +322,17 @@ def main(argv=None) -> int:
     ecrire_json(args.sortie / "production_horaire.json", horaire_json)
     ecrire_json(args.sortie / "production_journaliere.json", journalier_json)
 
-    infos_path = args.sortie / "centrales_infos.json"
-    if not infos_path.exists() and args.sortie != ASSETS:
-        infos_path = ASSETS / "centrales_infos.json"
     remplis = None
-    if infos_path.exists():
-        with open(infos_path, encoding="utf-8") as f:
-            infos = json.load(f)
+    if infos is not None:
         source = f"{SOURCE_PRODUCTION} (données jusqu'au {fin.tz_convert(PARIS).date().isoformat()})"
         remplis = enrichir_infos(infos, an, source)
         infos["_meta_production"] = {
             **{k: meta[k] for k in ("source", "fichier", "genere_le", "premiere_heure_utc", "derniere_heure_utc")},
             "definitions": {
                 "production_annuelle_mwh": "Somme des moyennes horaires de l'année (année de Paris), en MWh.",
-                "production_couverture": "Part des heures de l'année présentes dans le CSV (1 = année complète).",
+                "production_couverture": "Part des heures de service de l'année présentes dans le CSV (1 = année complète). "
+                                         "Service : de la 1re heure publiée par RTE (si postérieure au début du fichier) "
+                                         "à l'arrêt définitif.",
             },
         }
         ecrire_json(args.sortie / "centrales_infos.json", infos, indent=2)
@@ -311,7 +344,7 @@ def main(argv=None) -> int:
                 ligne["nom_rte_production"] = noms[0]
         tmp = CORRESPONDANCE_CSV.with_suffix(".csv.tmp")
         with open(tmp, "w", encoding="utf-8", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=champs)
+            w = csv.DictWriter(f, fieldnames=champs, lineterminator="\n")
             w.writeheader()
             w.writerows(corresp)
         os.replace(tmp, CORRESPONDANCE_CSV)
