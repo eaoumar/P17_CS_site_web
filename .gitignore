@@ -35,3 +35,7 @@ data_groupe1/__pycache__/
 
 # Production RTE du Groupe 2 (CSV lourd, livré à part ; build_production.py en tire les JSON)
 production_nucleaire.csv
+
+# Caches Python
+__pycache__/
+*.pyc
