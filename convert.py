@@ -124,13 +124,23 @@ def cle_publication(pub_id, version):
     ancienne version périmée (arrêt depuis décalé ou raccourci) force la
     disponibilité à 0 pendant des semaines.
 
-    Renvoie (clé sans suffixe, (version, suffixe)) : on garde la version la plus
-    élevée, et le suffixe départage si le champ version est vide.
+    L'identifiant n'a pas la même forme selon la source RTE d'où vient la ligne :
+      xlsx 2015-2024 : -EDF-05470-EDF-T-00090867_008
+      xlsx 2025      : EDF--05470_EDF_T_00223013_001
+      API RTE (2026) : EC-EDF-05470-EDF-T-00090867  ou  EDF-05470_EDF_T_00270023
+    Une déclaration commencée avant 2026 et mise à jour en 2026 apparaît sous deux
+    formes : sans clé commune, sa vieille version xlsx resterait active à côté de
+    la version API. La clé retire donc aussi le préfixe EC et les - et _
+    (EDF05470EDFT00090867 pour les deux formes).
+
+    Renvoie (clé, (version, suffixe)) : on garde la version la plus élevée, et le
+    suffixe départage si le champ version est vide.
     """
     m = re.match(r"^(.*)_(\d{3})$", pub_id)
     base, suffixe = (m.group(1), int(m.group(2))) if m else (pub_id, 0)
+    base = re.sub(r"[-_]", "", re.sub(r"^EC", "", base))
     try:
-        ver = int(version or 0)
+        ver = int(float(version or 0))
     except (ValueError, TypeError):
         ver = 0
     return base, (ver, suffixe)
