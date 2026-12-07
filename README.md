@@ -55,7 +55,11 @@ Ce tableau de bord permet de visualiser la **disponibilité des tranches nucléa
 
 - [Node.js](https://nodejs.org/) v18 ou supérieur
 - [Angular CLI](https://angular.dev/tools/cli) v18 : `npm install -g @angular/cli`
-- Python 3.x (pour la génération locale des données)
+- Python 3.x (pour la génération locale des données), avec les paquets suivants :
+  ```bash
+  pip install pandas requests tzdata
+  ```
+  `tzdata` est indispensable sous Windows : sans lui, `convert.py` et les scripts de `data_groupe1/` s'arrêtent au lancement (fuseau `Europe/Paris` introuvable).
 
 ---
 

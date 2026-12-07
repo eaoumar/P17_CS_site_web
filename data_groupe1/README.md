@@ -9,7 +9,7 @@ Trois règles s'appliquent :
 
 ## Commandes
 
-Depuis la racine du projet, avec Python 3, `pandas` et `requests`.
+Depuis la racine du projet, avec Python 3, `pandas`, `requests` et `tzdata` (`pip install pandas requests tzdata` ; `tzdata` est indispensable sous Windows).
 
 ### Tout mettre à jour en une commande
 
@@ -69,6 +69,7 @@ Chaque téléchargement est enregistré dans `data_groupe1/cache/`, qui n'est pa
 | `correspondance_reacteurs.csv` | Table de correspondance, 59 lignes. |
 | `build_centrales_infos.py` | Construit le JSON, signale les écarts de puissance et prévoit l'emplacement des indicateurs d'arrêts. Garde la production annuelle déjà écrite par `build_production.py`. |
 | `build_production.py` | Lit `production_nucleaire.csv` (Groupe 2) et produit les fichiers de production du site, plus la production annuelle de la fiche. Voir « Production réelle RTE ». |
+| `diagnostic_indisponibilites.py` | Pour un réacteur et une date, liste les publications brutes EDF qui couvrent la date et dit si `convert.py` les garde, les remplace par une version plus récente ou les exclut (statut, puissance nominale nulle, dates). Voir « Arrêts absents d'events.json ». |
 
 ### Correspondance des noms
 
@@ -283,6 +284,28 @@ Le service expose de quoi brancher la courbe de l'histogramme (T2.3), avec les m
 
 Le script et l'affichage avaient d'abord été testés avec un CSV synthétique, non versionné.
 
+## Arrêts absents d'events.json (analyse du 2026-12-07)
+
+En comparant la disponibilité du site à la production RTE (heure par heure, 2015 à 2026), on trouve deux anomalies.
+
+- **Disponibilité à 0 alors que le réacteur produit (> 100 MW) :** 2,4 % des heures après la correction du dédoublonnage (11,9 % avant). Ce sont des arrêts programmés publiés des années à l'avance et jamais mis à jour (voir question 6).
+- **Aucun arrêt déclaré alors que le réacteur ne produit pas (< 50 MW) :** 10,2 % des heures (8,4 % avant la correction du dédoublonnage). Répartition des heures :
+
+| Type d'épisode | Part des heures | Lecture |
+|---|---|---|
+| Prolonge la fin d'un arrêt déclaré (à 2 h près) | 47 % | Arrêt prolongé dont la prolongation manque |
+| Isolé, plus de 7 jours | 31 % | Arrêt long entièrement absent |
+| Précède le début d'un arrêt déclaré (à 2 h près) | 16 % | Baisse avant l'arrêt, ou début déclaré trop tard |
+| Isolé, 1 à 7 jours | 4 % | |
+| Isolé, moins de 24 h | 2 % | |
+| FLAMANVILLE 3 avant sa mise en service | 0,4 % | Normal |
+
+Exemples d'arrêts longs absents, alors que la production RTE est nulle : PALUEL 2 (événement jusqu'au 2016-01-07, puis plus rien jusqu'en juillet 2018), FESSENHEIM 2 et PALUEL 2 du 2016-12-21 au 2017-10-28, FLAMANVILLE 1 et 2 du 2019-10-27 au 2020-06-19, CHOOZ 1 et CIVAUX 2 du 2022-10-30 au 2023-03-09. Plusieurs réacteurs ont exactement les mêmes bornes, ce qui fait penser à un traitement commun (filtre, publication groupée) plutôt qu'à des oublis isolés.
+
+La hausse de 8,4 % à 10,2 % montre que le dédoublonnage écarte aussi de vrais arrêts : quand la **dernière** version d'une publication a un statut exclu (`Inactif`, `DISMISSED`…), tout l'arrêt disparaît, même si les versions précédentes étaient actives. Si `Inactif` veut dire « arrêt terminé » et non « annulé », ce filtre est à revoir.
+
+**À faire sur un poste qui a la clé EDF :** lancer `python data_groupe1/diagnostic_indisponibilites.py --api`. Pour chacun des cas ci-dessus, il montre si l'arrêt est absent du jeu EDF ou écarté par `convert.py`, et pour quelle raison. Il compte aussi les publications perdues parce que leur dernière version est exclue.
+
 ## Questions ouvertes
 
 1. **Unité de la réserve secondaire.** Le jeu EDF ne précise pas l'unité de `reserve_secondaire_maximale`. On suppose des MW, d'où le nom `reserve_secondaire_max_mw`. Il faut le confirmer dans la documentation du jeu ou auprès d'EDF avant de l'afficher avec une unité.
@@ -292,3 +315,4 @@ Le script et l'affichage avaient d'abord été testés avec un CSV synthétique,
 5. **Définition d'un arrêt :** on compte aujourd'hui l'indisponibilité totale uniquement. Faut-il aussi compter les fortes réductions de puissance ?
 6. **Versions dans `convert.py` : corrigé le 2026-12-07, à régénérer.** `convert.py` dédoublonnait sur le `publication_id` brut et gardait les anciennes versions des publications. Comme le site prend le minimum des événements qui couvrent un instant, une version périmée forçait la disponibilité à 0 : face à la production RTE, 12 % des heures de 2015 à 2026 étaient à 0 MW disponible avec plus de 100 MW produits, souvent pendant des mois (ex. FLAMANVILLE 1, mai à septembre 2021). `convert.py` garde maintenant la dernière version de chaque publication. **Il reste à relancer `python convert.py` avec la clé de l'API EDF** pour régénérer `events.json`, `donnees.json`, `donnees_daily.json` et `units.json`, puis à refaire la comparaison avec la production.
 7. **Valeurs suspectes de production :** GRAVELINES 2 (été 2018) et NOGENT 2 (décembre 2018) dépassent largement leur nominal. À vérifier avec le Groupe 2, puis RTE (voir « État au 2026-12-07 »).
+8. **Arrêts absents d'events.json :** environ 10 % des heures montrent un réacteur sans arrêt déclaré alors qu'il ne produit pas. Lancer le diagnostic (voir « Arrêts absents d'events.json »), puis décider s'il faut revoir le filtre de statut de `convert.py` ou signaler les publications manquantes à EDF.
