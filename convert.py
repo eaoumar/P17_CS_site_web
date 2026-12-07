@@ -25,6 +25,7 @@ import urllib.request
 import urllib.parse
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 
 # ─── Chemins des fichiers d'entrée et de sortie ───────────────────────────────
@@ -83,6 +84,9 @@ GPS = {
 
 # Statuts à exclure (publications annulées ou invalides)
 EXCLUDED_STATUSES = {'', 'Inactif', 'DISMISSED'}
+
+# Fuseau des champs « …_fuseau_horaire_europe_paris » de donnees*.json
+PARIS = ZoneInfo('Europe/Paris')
 
 
 # ─── Fonctions utilitaires ────────────────────────────────────────────────────
@@ -340,8 +344,10 @@ def build_records(outages, units_info, date_from, date_to, hours_per_day):
 
     while current <= date_to:
         for hour in hours_per_day:
+            # L'heure demandée est une heure de Paris (comme l'indique le nom du
+            # champ) ; les événements sont en UTC, la comparaison reste correcte.
             ts     = datetime(current.year, current.month, current.day, hour, 0, 0,
-                              tzinfo=timezone.utc)
+                              tzinfo=PARIS)
             dt_str = f"{current.isoformat()}T{hour:02d}:00:00"
 
             for unit in all_units:
@@ -419,11 +425,13 @@ def main():
     write_json(main_recs, output_main)
     print(f"  OK — {len(main_recs):,} enregistrements")
 
-    # 4. events.json — événements bruts pour calcul côté navigateur
+    # 4. events.json — événements bruts pour calcul côté navigateur.
+    # Dates en UTC avec le suffixe Z : sans lui, le navigateur les lirait comme
+    # des heures locales et décalerait chaque arrêt d'1 h (hiver) ou 2 h (été).
     events_export = [
         {'u': o['unit'],
-         'b': o['begin'].strftime('%Y-%m-%dT%H:%M:%S'),
-         'e': o['end'].strftime('%Y-%m-%dT%H:%M:%S'),
+         'b': o['begin'].strftime('%Y-%m-%dT%H:%M:%SZ'),
+         'e': o['end'].strftime('%Y-%m-%dT%H:%M:%SZ'),
          'a': o['available']}
         for o in outages
     ]
