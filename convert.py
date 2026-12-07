@@ -83,7 +83,12 @@ GPS = {
 }
 
 # Statuts à exclure (publications annulées ou invalides)
-EXCLUDED_STATUSES = {'', 'Inactif', 'DISMISSED'}
+# Statuts écartés. « Inactif » n'en fait plus partie (2026-12-07) : dans les
+# données EDF, il marque un arrêt TERMINÉ, pas annulé. Exemple : DAMPIERRE 2,
+# publication 00090891, v23 « Inactif » du 13/02 au 07/05/2026, alors que RTE
+# mesure moins de 50 MW 82 jours sur 84. L'exclure faisait disparaître l'arrêt.
+# « DISMISSED » reste exclu en attendant validation (cas de CRUAS 2 en 2026).
+EXCLUDED_STATUSES = {'', 'DISMISSED'}
 
 # Fuseau des champs « …_fuseau_horaire_europe_paris » de donnees*.json
 PARIS = ZoneInfo('Europe/Paris')

@@ -154,7 +154,7 @@ La clé `_meta_indicateurs` décrit le calcul. Elle contient :
 
 1. **Filtrage**, comme dans `convert.py` :
    - on garde la dernière version de chaque publication ;
-   - on exclut les statuts `''`, `Inactif` et `DISMISSED`, ainsi que tout statut contenant « annul » ;
+   - on exclut les statuts `''` et `DISMISSED`, ainsi que tout statut contenant « annul ». Depuis le 2026-12-07, `Inactif` est gardé : il marque un arrêt terminé (voir « Arrêts absents d'events.json ») ;
    - on exclut aussi les dates invalides et les puissances nominales nulles.
 2. **Dédoublonnage des versions :** dans l'API, le `publication_id` se termine par `_NNN`, qui est le numéro de version (`…00010073_001`, `…00010073_002`). `get_outages()` dédoublonne donc sur l'identifiant sans ce suffixe (`dedup="base_id"`, le mode par défaut). Le mode `dedup="publication_id"` reproduit l'ancien `convert.py`. Depuis le 2026-12-07, `convert.py` dédoublonne lui aussi sans le suffixe (fonction `cle_publication`). Résultats au 2026-11-16 :
    - 15 166 enregistrements bruts ;
@@ -302,9 +302,13 @@ En comparant la disponibilité du site à la production RTE (heure par heure, 20
 
 Exemples d'arrêts longs absents, alors que la production RTE est nulle : PALUEL 2 (événement jusqu'au 2016-01-07, puis plus rien jusqu'en juillet 2018), FESSENHEIM 2 et PALUEL 2 du 2016-12-21 au 2017-10-28, FLAMANVILLE 1 et 2 du 2019-10-27 au 2020-06-19, CHOOZ 1 et CIVAUX 2 du 2022-10-30 au 2023-03-09. Plusieurs réacteurs ont exactement les mêmes bornes, ce qui fait penser à un traitement commun (filtre, publication groupée) plutôt qu'à des oublis isolés.
 
-La hausse de 8,4 % à 10,2 % montre que le dédoublonnage écarte aussi de vrais arrêts : quand la **dernière** version d'une publication a un statut exclu (`Inactif`, `DISMISSED`…), tout l'arrêt disparaît, même si les versions précédentes étaient actives. Si `Inactif` veut dire « arrêt terminé » et non « annulé », ce filtre est à revoir.
+**Résultat du diagnostic** (`diagnostic_indisponibilites.py --api`, 15 166 enregistrements bruts, 2026-12-07) :
 
-**À faire sur un poste qui a la clé EDF :** lancer `python data_groupe1/diagnostic_indisponibilites.py --api`. Pour chacun des cas ci-dessus, il montre si l'arrêt est absent du jeu EDF ou écarté par `convert.py`, et pour quelle raison. Il compte aussi les publications perdues parce que leur dernière version est exclue.
+- **Cause principale : arrêts absents du jeu EDF.** Pour 7 cas sur 8 (PALUEL 2 et FESSENHEIM 2 en 2017, FLAMANVILLE 1 et 2 en 2020, CHOOZ 1 et GRAVELINES 1 en 2023, BUGEY 5 en 2016), aucune publication brute ne couvre la date. `convert.py` n'y est pour rien : c'est à signaler à EDF.
+- **Hausse de 8,4 % à 10,2 % après le dédoublonnage :** une ancienne version couvrait parfois un arrêt réel par hasard. Exemple : CIVAUX 2, publication 00036358, la v15 (publiée le 2021-12-15) allait du 12/11/2022 au 06/04/2023, puis les v16 à v24 ont déplacé l'arrêt en 2024. RTE mesure moins de 50 MW 142 jours sur 146 sur la première période : l'arrêt de 2022-2023 a bien eu lieu, mais sans publication propre. Garder l'ancienne version n'est pas la bonne correction : c'est aussi un arrêt manquant chez EDF.
+- **Statuts bruts :** Actif 14 983, Inactif 104, DISMISSED 66, Annulé 13. 12 publications étaient perdues parce que leur dernière version est exclue alors qu'une version antérieure était active (7 DISMISSED, 5 Inactif), surtout des modulations d'un jour.
+- **« Inactif » = arrêt terminé.** DAMPIERRE 2, publication 00090891 : la v23 « Inactif » (publiée le 2026-05-07) va du 13/02 au 07/05/2026, et RTE mesure moins de 50 MW 82 jours sur 84. **`convert.py` garde maintenant ce statut**, avec les dates de la dernière version.
+- **« DISMISSED » reste exclu, à valider.** CRUAS 2, publication 00090864 : la v6 « DISMISSED » va du 27/02 au 08/04/2026, et RTE mesure moins de 50 MW 29 jours sur 41. Ce statut pourrait donc parfois couvrir un arrêt réel.
 
 ## Questions ouvertes
 
@@ -315,4 +319,4 @@ La hausse de 8,4 % à 10,2 % montre que le dédoublonnage écarte aussi de vrais
 5. **Définition d'un arrêt :** on compte aujourd'hui l'indisponibilité totale uniquement. Faut-il aussi compter les fortes réductions de puissance ?
 6. **Versions dans `convert.py` : corrigé le 2026-12-07, à régénérer.** `convert.py` dédoublonnait sur le `publication_id` brut et gardait les anciennes versions des publications. Comme le site prend le minimum des événements qui couvrent un instant, une version périmée forçait la disponibilité à 0 : face à la production RTE, 12 % des heures de 2015 à 2026 étaient à 0 MW disponible avec plus de 100 MW produits, souvent pendant des mois (ex. FLAMANVILLE 1, mai à septembre 2021). `convert.py` garde maintenant la dernière version de chaque publication. **Il reste à relancer `python convert.py` avec la clé de l'API EDF** pour régénérer `events.json`, `donnees.json`, `donnees_daily.json` et `units.json`, puis à refaire la comparaison avec la production.
 7. **Valeurs suspectes de production :** GRAVELINES 2 (été 2018) et NOGENT 2 (décembre 2018) dépassent largement leur nominal. À vérifier avec le Groupe 2, puis RTE (voir « État au 2026-12-07 »).
-8. **Arrêts absents d'events.json :** environ 10 % des heures montrent un réacteur sans arrêt déclaré alors qu'il ne produit pas. Lancer le diagnostic (voir « Arrêts absents d'events.json »), puis décider s'il faut revoir le filtre de statut de `convert.py` ou signaler les publications manquantes à EDF.
+8. **Arrêts absents d'events.json :** environ 10 % des heures montrent un réacteur sans arrêt déclaré alors qu'il ne produit pas. Le diagnostic montre que ces arrêts manquent surtout dans le jeu EDF lui-même : à signaler à EDF (liste des cas dans « Arrêts absents d'events.json »). Côté `convert.py`, le statut « Inactif » est gardé depuis le 2026-12-07 ; il reste à décider pour « DISMISSED ».
