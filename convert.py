@@ -20,6 +20,7 @@ Configuration du token API :
 import csv
 import json
 import os
+import re
 import urllib.request
 import urllib.parse
 from collections import defaultdict
@@ -103,6 +104,29 @@ def parse_dt(s):
     return None
 
 
+def cle_publication(pub_id, version):
+    """
+    Clé de dédoublonnage d'une publication et rang de sa version.
+
+    Dans les données EDF, le publication_id se termine par le numéro de version
+    (…-00010073_001, …-00010073_002). Sans retirer ce suffixe, chaque version a
+    une clé différente : toutes les versions d'un même arrêt sont gardées, et
+    comme le site prend le minimum des événements qui couvrent un instant, une
+    ancienne version périmée (arrêt depuis décalé ou raccourci) force la
+    disponibilité à 0 pendant des semaines.
+
+    Renvoie (clé sans suffixe, (version, suffixe)) : on garde la version la plus
+    élevée, et le suffixe départage si le champ version est vide.
+    """
+    m = re.match(r"^(.*)_(\d{3})$", pub_id)
+    base, suffixe = (m.group(1), int(m.group(2))) if m else (pub_id, 0)
+    try:
+        ver = int(version or 0)
+    except (ValueError, TypeError):
+        ver = 0
+    return base, (ver, suffixe)
+
+
 def get_centrale(unit_name):
     """
     Extrait le nom de la centrale depuis le nom complet de l'unité.
@@ -178,7 +202,8 @@ def load_outages_from_api(api_token):
     """
     all_records = fetch_outages_raw(api_token)
 
-    # Déduplication : on garde la version la plus récente par publication_id
+    # Déduplication : une seule version (la plus récente) par publication,
+    # publication_id sans son suffixe de version _NNN (voir cle_publication).
     best = {}
     units_info = {}
 
@@ -187,11 +212,7 @@ def load_outages_from_api(api_token):
         if not pub_id:
             continue
 
-        ver = r.get("version", 0) or 0
-        try:
-            ver = int(ver)
-        except (ValueError, TypeError):
-            ver = 0
+        cle, rang = cle_publication(pub_id, r.get("version"))
 
         unit_name = str(r.get("unit_name", "")).strip()
         if unit_name:
@@ -202,8 +223,9 @@ def load_outages_from_api(api_token):
             except (ValueError, TypeError):
                 pass
 
-        if ver > best.get(pub_id, {}).get("_ver", -1):
-            best[pub_id] = {**r, "_ver": ver}
+        if rang > best.get(cle, {}).get("_rang", (-1, -1)):
+            best[cle] = {**r, "_rang": rang}
+    print(f"  {len(all_records)} enregistrements bruts -> {len(best)} publications (dernière version)")
 
     outages = []
     for r in best.values():
@@ -246,7 +268,7 @@ def load_outages(csv_path):
     Utilisé en fallback si l'API est indisponible ou sans token.
 
     Le CSV contient des publications versionnées : on ne garde que
-    la ligne avec le numéro de version le plus élevé par publication_id.
+    la dernière version de chaque publication (voir cle_publication).
     """
     best      = {}
     units_info = {}
@@ -262,10 +284,7 @@ def load_outages(csv_path):
             pub_id = row.get('publication_id', '').strip()
             if not pub_id:
                 continue
-            try:
-                ver = int(row.get('version', 0))
-            except ValueError:
-                ver = 0
+            cle, rang = cle_publication(pub_id, row.get('version'))
 
             unit_name = row.get('unit_name', '').strip()
             if unit_name:
@@ -276,8 +295,8 @@ def load_outages(csv_path):
                 except (ValueError, TypeError):
                     pass
 
-            if ver > best.get(pub_id, {}).get('_ver', -1):
-                best[pub_id] = {**row, '_ver': ver}
+            if rang > best.get(cle, {}).get('_rang', (-1, -1)):
+                best[cle] = {**row, '_rang': rang}
 
     outages = []
     for row in best.values():

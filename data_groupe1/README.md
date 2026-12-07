@@ -116,9 +116,9 @@ La clé `_meta_indicateurs` décrit le calcul. Elle contient :
    - on garde la dernière version de chaque publication ;
    - on exclut les statuts `''`, `Inactif` et `DISMISSED`, ainsi que tout statut contenant « annul » ;
    - on exclut aussi les dates invalides et les puissances nominales nulles.
-2. **Dédoublonnage des versions :** dans l'API, le `publication_id` se termine par `_NNN`, qui est le numéro de version (`…00010073_001`, `…00010073_002`). `get_outages()` dédoublonne donc sur l'identifiant sans ce suffixe (`dedup="base_id"`, le mode par défaut). Le mode `dedup="publication_id"` reproduit exactement `convert.py`. Résultats au 2026-11-16 :
+2. **Dédoublonnage des versions :** dans l'API, le `publication_id` se termine par `_NNN`, qui est le numéro de version (`…00010073_001`, `…00010073_002`). `get_outages()` dédoublonne donc sur l'identifiant sans ce suffixe (`dedup="base_id"`, le mode par défaut). Le mode `dedup="publication_id"` reproduit l'ancien `convert.py`. Depuis le 2026-12-07, `convert.py` dédoublonne lui aussi sans le suffixe (fonction `cle_publication`). Résultats au 2026-11-16 :
    - 15 166 enregistrements bruts ;
-   - 14 852 événements en mode `publication_id`, comme `convert.py` ;
+   - 14 852 événements en mode `publication_id`, comme l'ancien `convert.py` (c'est le `events.json` actuel) ;
    - 12 071 événements en mode `base_id`, qui est le mode utilisé.
 3. **Arrêt :** une indisponibilité **totale**, c'est-à-dire une puissance disponible de 0 MW. Les réductions partielles ne sont pas comptées. Le seuil se règle avec `SEUIL_ARRET_MW`.
 4. **Chevauchements :** les arrêts d'un même réacteur qui se chevauchent ou se touchent sont fusionnés. Quand un arrêt `planned` et un arrêt `fortuitous` se chevauchent, les jours communs sont comptés en `planned`. On a donc toujours `planned + fortuitous = total`.
@@ -251,5 +251,5 @@ Le script et l'affichage avaient d'abord été testés avec un CSV synthétique,
 3. **Écarts de puissance :** il faut choisir la valeur de référence pour le site entre OpenData EDF et le nominal de l'API indisponibilités.
 4. **Fraîcheur de l'API :** au 2026-11-16, la dernière publication date du 2026-05-07. Les arrêts fortuits survenus depuis ne sont pas connus, donc 2026 est incomplète. À signaler sur le site ou à vérifier avec EDF.
 5. **Définition d'un arrêt :** on compte aujourd'hui l'indisponibilité totale uniquement. Faut-il aussi compter les fortes réductions de puissance ?
-6. **Versions dans `convert.py` :** `convert.py`, utilisé pour la carte, dédoublonne sur le `publication_id` brut. Il garde donc les anciennes versions des publications, soit 4 179 enregistrements concernés. À corriger en accord avec le Groupe 2, car la carte en dépend.
+6. **Versions dans `convert.py` : corrigé le 2026-12-07, à régénérer.** `convert.py` dédoublonnait sur le `publication_id` brut et gardait les anciennes versions des publications. Comme le site prend le minimum des événements qui couvrent un instant, une version périmée forçait la disponibilité à 0 : face à la production RTE, 12 % des heures de 2015 à 2026 étaient à 0 MW disponible avec plus de 100 MW produits, souvent pendant des mois (ex. FLAMANVILLE 1, mai à septembre 2021). `convert.py` garde maintenant la dernière version de chaque publication. **Il reste à relancer `python convert.py` avec la clé de l'API EDF** pour régénérer `events.json`, `donnees.json`, `donnees_daily.json` et `units.json`, puis à refaire la comparaison avec la production.
 7. **Valeurs suspectes de production :** GRAVELINES 2 (été 2018) et NOGENT 2 (décembre 2018) dépassent largement leur nominal. À vérifier avec le Groupe 2, puis RTE (voir « État au 2026-12-07 »).

@@ -141,7 +141,8 @@ def get_outages(dedup: str = "base_id"):
       - unit_name vide, dates invalides ou fin <= début exclus ;
       - (API) nominal_capacity_mw nul exclu.
     dedup="base_id" (défaut) : publication = publication_id sans suffixe _NNN.
-    dedup="publication_id"   : clé brute, exactement comme convert.py.
+    dedup="publication_id"   : clé brute, comme l'ancien convert.py (avant le 2026-12-07).
+    convert.py dédoublonne désormais comme "base_id" (fonction cle_publication).
 
     Renvoie (DataFrame, meta) avec meta = {source, libelle, url, recupere_le,
     nb_bruts, nb_retenus, dedup}. Colonnes : unit_name, begin, end (datetime UTC),
