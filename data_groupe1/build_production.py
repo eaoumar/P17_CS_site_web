@@ -26,8 +26,12 @@ Règles (les mêmes que pour la fiche) : aucune valeur inventée ; une heure san
 donnée reste null ; un fichier n'est écrit que si tous les contrôles passent.
 
 Lancement (depuis la racine du projet) :
-  python data_groupe1/build_production.py --csv chemin/production_nucleaire.csv
+  python data_groupe1/build_production.py
+Le CSV est cherché dans cet ordre : option --csv, clé "production_csv" de
+data_groupe1/chemins_locaux.json (fichier local non versionné, voir
+chemins_locaux.exemple.json), puis production_nucleaire.csv à la racine.
 Options :
+  --csv CHEMIN             CSV à utiliser (prioritaire sur chemins_locaux.json)
   --jours-horaire N        fenêtre du fichier horaire (62 par défaut)
   --maj-correspondance     écrit les rapprochements trouvés dans nom_rte_production
   --sortie DOSSIER         écrit les JSON ailleurs que dans src/assets (tests)
@@ -48,6 +52,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 from build_correspondance import normaliser  # noqa: E402
+import chemins_locaux  # noqa: E402
 
 PARIS = ZoneInfo("Europe/Paris")
 UNITS_JSON = ROOT / "src" / "assets" / "units.json"
@@ -217,13 +222,20 @@ def enrichir_infos(infos: dict, annuels: dict, source: str) -> int:
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    p.add_argument("--csv", type=Path, default=CSV_DEFAUT)
+    p.add_argument("--csv", type=Path, default=None)
     p.add_argument("--jours-horaire", type=int, default=62)
     p.add_argument("--maj-correspondance", action="store_true")
     p.add_argument("--sortie", type=Path, default=ASSETS)
     args = p.parse_args(argv)
 
     try:
+        args.csv, origine = chemins_locaux.production_csv(args.csv)
+        print(f"CSV de production : {args.csv} ({origine})")
+        if not args.csv.exists():
+            raise FileNotFoundError(
+                f"{args.csv} introuvable. Indiquer son emplacement dans "
+                f"data_groupe1/chemins_locaux.json (clé production_csv, modèle : "
+                f"chemins_locaux.exemple.json) ou avec --csv.")
         df = lire_csv(args.csv)
     except (FileNotFoundError, ValueError) as exc:
         print(f"ERREUR : {exc}", file=sys.stderr)

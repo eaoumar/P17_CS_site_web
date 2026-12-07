@@ -72,6 +72,14 @@ def construire_correspondance():
     with open(UNITS_JSON, encoding="utf-8") as f:
         units = json.load(f)
 
+    # Valeurs déjà saisies dans la colonne nom_rte_production (remplie par
+    # build_production.py --maj-correspondance ou à la main) : conservées.
+    rte_existants = {}
+    if OUT_CSV.exists():
+        with open(OUT_CSV, encoding="utf-8", newline="") as f:
+            rte_existants = {l["nom_units_json"]: l.get("nom_rte_production", "")
+                             for l in csv.DictReader(f)}
+
     edf = get_caracteristiques_centrales()
     noms_edf = list(edf["tranche"])
     index_edf = {}
@@ -130,7 +138,8 @@ def construire_correspondance():
             "nom_units_json": nom_u,
             "nom_edf_opendata": nom_edf,
             "unit_name_api_indispo": nom_api,
-            "nom_rte_production": "",  # à remplir avec le Groupe 2
+            # Nom RTE : conservé s'il était déjà renseigné (jamais effacé).
+            "nom_rte_production": rte_existants.get(nom_u, ""),
         })
 
     if noms_api is not None:
@@ -152,7 +161,7 @@ def main() -> int:
         return 1
 
     with open(OUT_CSV, "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=COLONNES)
+        w = csv.DictWriter(f, fieldnames=COLONNES, lineterminator="\n")
         w.writeheader()
         w.writerows(lignes)
 

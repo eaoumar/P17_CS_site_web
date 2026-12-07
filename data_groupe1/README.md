@@ -9,15 +9,54 @@ Trois règles s'appliquent :
 
 ## Commandes
 
-Depuis la racine du projet, avec Python 3, `pandas` et `requests` :
+Depuis la racine du projet, avec Python 3, `pandas` et `requests`.
+
+### Tout mettre à jour en une commande
 
 ```bash
-python data_groupe1/build_correspondance.py   # → data_groupe1/correspondance_reacteurs.csv
-python data_groupe1/build_centrales_infos.py  # → src/assets/centrales_infos.json
-python data_groupe1/build_production.py --csv production_nucleaire.csv  # quand le Groupe 2 a livré son CSV
+python data_groupe1/mettre_a_jour.py
 ```
 
-L'ordre compte : `build_centrales_infos.py` lit la table de correspondance produite par le premier script.
+La commande enchaîne quatre étapes, dans l'ordre, et s'arrête à la première qui échoue :
+
+1. `convert.py` : la disponibilité EDF (`events.json`, `units.json`, `donnees*.json`). Elle demande le token EDF, dans `api_config.json` ou `EDF_API_TOKEN`.
+2. `build_correspondance.py` : la table des noms de réacteurs.
+3. `build_centrales_infos.py` : la fiche par réacteur (`centrales_infos.json`).
+4. `build_production.py` : la production RTE du Groupe 2 (`production_horaire.json`, `production_journaliere.json`, et la production annuelle dans la fiche).
+
+À la fin, la commande affiche les fichiers de données modifiés : ce sont eux qu'il faut commiter. Toute l'exécution prend environ 2 minutes.
+
+Options :
+- `--sans-convert` : garde la disponibilité actuelle ;
+- `--sans-production` : n'utilise pas de CSV ;
+- `--csv CHEMIN` : utilise ce CSV plutôt que celui de `chemins_locaux.json`.
+
+### Emplacement du CSV de production (`chemins_locaux.json`)
+
+Le CSV du Groupe 2 (`production_nucleaire.csv`, plus de 200 Mo) **n'est pas dans Git**. Le site n'en a pas besoin : il lit les JSON qu'on en tire, qui pèsent environ 1,4 Mo. Ils doivent en revanche être dans Git, car Vercel ne lance pas Python.
+
+Chaque membre de l'équipe indique une seule fois où se trouve le CSV sur son ordinateur :
+
+1. copier `data_groupe1/chemins_locaux.exemple.json` en `data_groupe1/chemins_locaux.json` ;
+2. y mettre son propre chemin, par exemple `"production_csv": "C:/Users/.../production_nucleaire.csv"`.
+
+`chemins_locaux.json` n'est pas versionné, comme `api_config.json`. Quand le Groupe 2 livre un nouveau CSV, il suffit de remplacer le fichier au même endroit, ou de changer le chemin, puis de relancer `mettre_a_jour.py`.
+
+Le CSV est cherché dans cet ordre :
+1. l'option `--csv` ;
+2. la clé `production_csv` de `chemins_locaux.json` ;
+3. `production_nucleaire.csv` à la racine du projet.
+
+### Scripts un par un
+
+```bash
+python convert.py                             # → disponibilité EDF (src/assets/)
+python data_groupe1/build_correspondance.py   # → data_groupe1/correspondance_reacteurs.csv
+python data_groupe1/build_centrales_infos.py  # → src/assets/centrales_infos.json
+python data_groupe1/build_production.py       # → production RTE (CSV de chemins_locaux.json)
+```
+
+L'ordre compte : chaque script lit ce que le précédent a produit. `build_correspondance.py` conserve les noms RTE déjà renseignés dans la colonne `nom_rte_production`, et `build_centrales_infos.py` conserve la production annuelle déjà écrite.
 
 Chaque téléchargement est enregistré dans `data_groupe1/cache/`, qui n'est pas versionné. Si l'API EDF est inaccessible, le script s'arrête avec une erreur et ne modifie pas `centrales_infos.json`.
 

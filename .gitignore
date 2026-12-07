@@ -39,3 +39,6 @@ production_nucleaire.csv
 # Caches Python
 __pycache__/
 *.pyc
+
+# Chemins locaux des gros fichiers (propres à chaque ordinateur)
+data_groupe1/chemins_locaux.json

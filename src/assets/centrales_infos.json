@@ -97,9 +97,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -235,9 +235,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -353,18 +353,12 @@
         "total": 50.5
       },
       "2026": {
-        "planned": 100.0,
+        "planned": 120.4,
         "fortuitous": 0.0,
-        "total": 100.0
+        "total": 120.4
       }
     },
     "planifie_futur": [
-      {
-        "type": "planned",
-        "debut": "2026-11-16",
-        "fin": "2026-12-07",
-        "jours": 20.3
-      },
       {
         "type": "planned",
         "debut": "2027-10-09",
@@ -379,9 +373,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -517,9 +511,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -661,9 +655,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -799,9 +793,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -937,9 +931,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -1055,17 +1049,17 @@
         "total": 61.1
       },
       "2026": {
-        "planned": 9.7,
+        "planned": 30.6,
         "fortuitous": 4.3,
-        "total": 14.0
+        "total": 34.9
       }
     },
     "planifie_futur": [
       {
         "type": "planned",
-        "debut": "2026-11-16",
+        "debut": "2026-12-07",
         "fin": "2027-02-17",
-        "jours": 92.3
+        "jours": 71.4
       },
       {
         "type": "planned",
@@ -1075,9 +1069,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -1213,9 +1207,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -1351,9 +1345,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -1489,9 +1483,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -1621,9 +1615,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -1753,9 +1747,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -1885,9 +1879,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -2023,9 +2017,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -2141,17 +2135,17 @@
         "total": 81.1
       },
       "2026": {
-        "planned": 121.7,
+        "planned": 142.7,
         "fortuitous": 0.0,
-        "total": 121.7
+        "total": 142.7
       }
     },
     "planifie_futur": [
       {
         "type": "planned",
-        "debut": "2026-11-16",
+        "debut": "2026-12-07",
         "fin": "2027-01-05",
-        "jours": 49.3
+        "jours": 28.4
       },
       {
         "type": "planned",
@@ -2167,9 +2161,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -2305,9 +2299,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -2443,9 +2437,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -2581,9 +2575,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -2719,9 +2713,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -2857,9 +2851,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -2995,9 +2989,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -3113,18 +3107,12 @@
         "total": 174.7
       },
       "2026": {
-        "planned": 30.7,
+        "planned": 42.0,
         "fortuitous": 0.0,
-        "total": 30.7
+        "total": 42.0
       }
     },
     "planifie_futur": [
-      {
-        "type": "planned",
-        "debut": "2026-11-16",
-        "fin": "2026-11-28",
-        "jours": 11.3
-      },
       {
         "type": "planned",
         "debut": "2028-01-15",
@@ -3139,9 +3127,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -3277,9 +3265,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -3421,9 +3409,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -3539,18 +3527,12 @@
         "total": 40.0
       },
       "2026": {
-        "planned": 156.7,
+        "planned": 170.0,
         "fortuitous": 0.0,
-        "total": 156.7
+        "total": 170.0
       }
     },
     "planifie_futur": [
-      {
-        "type": "planned",
-        "debut": "2026-11-16",
-        "fin": "2026-11-30",
-        "jours": 13.3
-      },
       {
         "type": "planned",
         "debut": "2027-10-30",
@@ -3565,9 +3547,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -3703,9 +3685,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -3841,9 +3823,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -3985,9 +3967,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -4103,18 +4085,12 @@
         "total": 61.1
       },
       "2026": {
-        "planned": 79.7,
+        "planned": 86.0,
         "fortuitous": 0.0,
-        "total": 79.7
+        "total": 86.0
       }
     },
     "planifie_futur": [
-      {
-        "type": "planned",
-        "debut": "2026-11-16",
-        "fin": "2026-11-23",
-        "jours": 6.3
-      },
       {
         "type": "planned",
         "debut": "2027-10-23",
@@ -4129,9 +4105,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -4220,7 +4196,7 @@
     "sources": {
       "caracteristiques": "AIEA, Power Reactor Information System (PRIS), fiches FESSENHEIM-1 et FESSENHEIM-2 (https://pris.iaea.org/PRIS/CountryStatistics/ReactorDetails.aspx?current=163 et current=164) : puissance nette et date de mise en service commerciale, consulté le 2026-11-16",
       "arret_definitif": "Décret n° 2020-129 du 18 février 2020 (https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000041600975) ; arrêts du 22/02/2020 et du 29-30/06/2020",
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -4297,7 +4273,7 @@
     "sources": {
       "caracteristiques": "AIEA, Power Reactor Information System (PRIS), fiches FESSENHEIM-1 et FESSENHEIM-2 (https://pris.iaea.org/PRIS/CountryStatistics/ReactorDetails.aspx?current=163 et current=164) : puissance nette et date de mise en service commerciale, consulté le 2026-11-16",
       "arret_definitif": "Décret n° 2020-129 du 18 février 2020 (https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000041600975) ; arrêts du 22/02/2020 et du 29-30/06/2020",
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -4401,17 +4377,17 @@
         "total": 98.1
       },
       "2026": {
-        "planned": 70.7,
+        "planned": 91.6,
         "fortuitous": 23.6,
-        "total": 94.3
+        "total": 115.2
       }
     },
     "planifie_futur": [
       {
         "type": "planned",
-        "debut": "2026-11-16",
+        "debut": "2026-12-07",
         "fin": "2026-12-11",
-        "jours": 24.3
+        "jours": 3.4
       },
       {
         "type": "planned",
@@ -4421,9 +4397,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -4559,9 +4535,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -4623,23 +4599,23 @@
         "total": 26.2
       },
       "2026": {
-        "planned": 54.1,
+        "planned": 75.1,
         "fortuitous": 26.9,
-        "total": 81.1
+        "total": 102.0
       }
     },
     "planifie_futur": [
       {
         "type": "planned",
-        "debut": "2026-11-16",
+        "debut": "2026-12-07",
         "fin": "2027-09-11",
-        "jours": 298.3
+        "jours": 277.3
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -4751,9 +4727,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -4895,9 +4871,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -5013,17 +4989,17 @@
         "total": 98.1
       },
       "2026": {
-        "planned": 23.7,
+        "planned": 44.7,
         "fortuitous": 4.8,
-        "total": 28.5
+        "total": 49.4
       }
     },
     "planifie_futur": [
       {
         "type": "planned",
-        "debut": "2026-11-16",
+        "debut": "2026-12-07",
         "fin": "2026-12-28",
-        "jours": 41.3
+        "jours": 20.4
       },
       {
         "type": "planned",
@@ -5039,9 +5015,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -5183,9 +5159,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -5301,17 +5277,17 @@
         "total": 46.0
       },
       "2026": {
-        "planned": 58.7,
+        "planned": 79.7,
         "fortuitous": 0.0,
-        "total": 58.7
+        "total": 79.7
       }
     },
     "planifie_futur": [
       {
         "type": "planned",
-        "debut": "2026-11-16",
+        "debut": "2026-12-07",
         "fin": "2026-12-23",
-        "jours": 36.3
+        "jours": 15.4
       },
       {
         "type": "planned",
@@ -5327,9 +5303,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -5465,9 +5441,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -5583,17 +5559,17 @@
         "total": 42.4
       },
       "2026": {
-        "planned": 149.7,
+        "planned": 170.7,
         "fortuitous": 0.0,
-        "total": 149.7
+        "total": 170.7
       }
     },
     "planifie_futur": [
       {
         "type": "planned",
-        "debut": "2026-11-16",
+        "debut": "2026-12-07",
         "fin": "2026-12-24",
-        "jours": 37.3
+        "jours": 16.4
       },
       {
         "type": "planned",
@@ -5603,9 +5579,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -5741,9 +5717,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -5859,17 +5835,17 @@
         "total": 47.0
       },
       "2026": {
-        "planned": 58.7,
+        "planned": 79.7,
         "fortuitous": 0.0,
-        "total": 58.7
+        "total": 79.7
       }
     },
     "planifie_futur": [
       {
         "type": "planned",
-        "debut": "2026-11-16",
+        "debut": "2026-12-07",
         "fin": "2027-01-04",
-        "jours": 48.3
+        "jours": 27.4
       },
       {
         "type": "planned",
@@ -5879,9 +5855,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -6017,9 +5993,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -6155,9 +6131,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -6214,7 +6190,7 @@
       "2023": 6,
       "2024": 3,
       "2025": 3,
-      "2026": 1
+      "2026": 2
     },
     "jours_arret": {
       "2015": {
@@ -6273,17 +6249,17 @@
         "total": 51.7
       },
       "2026": {
-        "planned": 0.1,
+        "planned": 16.7,
         "fortuitous": 0.0,
-        "total": 0.1
+        "total": 16.7
       }
     },
     "planifie_futur": [
       {
         "type": "planned",
-        "debut": "2026-11-21",
+        "debut": "2026-12-07",
         "fin": "2027-07-29",
-        "jours": 250.0
+        "jours": 233.3
       },
       {
         "type": "planned",
@@ -6293,9 +6269,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -6425,9 +6401,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -6557,9 +6533,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -6695,9 +6671,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -6827,9 +6803,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -6959,9 +6935,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -7077,18 +7053,12 @@
         "total": 125.2
       },
       "2026": {
-        "planned": 32.2,
+        "planned": 46.6,
         "fortuitous": 0.0,
-        "total": 32.2
+        "total": 46.6
       }
     },
     "planifie_futur": [
-      {
-        "type": "planned",
-        "debut": "2026-11-16",
-        "fin": "2026-12-01",
-        "jours": 14.4
-      },
       {
         "type": "planned",
         "debut": "2027-02-13",
@@ -7103,9 +7073,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -7241,9 +7211,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -7379,9 +7349,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -7517,9 +7487,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -7655,9 +7625,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -7773,18 +7743,12 @@
         "total": 49.0
       },
       "2026": {
-        "planned": 91.9,
+        "planned": 109.2,
         "fortuitous": 0.0,
-        "total": 91.9
+        "total": 109.2
       }
     },
     "planifie_futur": [
-      {
-        "type": "planned",
-        "debut": "2026-11-16",
-        "fin": "2026-12-04",
-        "jours": 17.3
-      },
       {
         "type": "planned",
         "debut": "2027-10-09",
@@ -7799,9 +7763,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -7943,9 +7907,9 @@
       }
     ],
     "sources": {
-      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16",
+      "caracteristiques": "OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07",
       "arret_definitif": null,
-      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
+      "indicateurs": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
       "production": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2 (données jusqu'au 2026-12-02)"
     },
     "production_annuelle_mwh": {
@@ -7985,7 +7949,7 @@
       "reserve_secondaire_max_mw": 120,
       "sources": {
         "nb_tranches": "src/assets/units.json",
-        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16"
+        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07"
       }
     },
     "BLAYAIS": {
@@ -7995,7 +7959,7 @@
       "reserve_secondaire_max_mw": 160,
       "sources": {
         "nb_tranches": "src/assets/units.json",
-        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16"
+        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07"
       }
     },
     "BUGEY": {
@@ -8005,7 +7969,7 @@
       "reserve_secondaire_max_mw": 100,
       "sources": {
         "nb_tranches": "src/assets/units.json",
-        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16"
+        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07"
       }
     },
     "CATTENOM": {
@@ -8015,7 +7979,7 @@
       "reserve_secondaire_max_mw": 240,
       "sources": {
         "nb_tranches": "src/assets/units.json",
-        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16"
+        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07"
       }
     },
     "CHINON": {
@@ -8025,7 +7989,7 @@
       "reserve_secondaire_max_mw": 160,
       "sources": {
         "nb_tranches": "src/assets/units.json",
-        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16"
+        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07"
       }
     },
     "CHOOZ": {
@@ -8035,7 +7999,7 @@
       "reserve_secondaire_max_mw": 60,
       "sources": {
         "nb_tranches": "src/assets/units.json",
-        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16"
+        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07"
       }
     },
     "CIVAUX": {
@@ -8045,7 +8009,7 @@
       "reserve_secondaire_max_mw": 60,
       "sources": {
         "nb_tranches": "src/assets/units.json",
-        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16"
+        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07"
       }
     },
     "CRUAS": {
@@ -8055,7 +8019,7 @@
       "reserve_secondaire_max_mw": 160,
       "sources": {
         "nb_tranches": "src/assets/units.json",
-        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16"
+        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07"
       }
     },
     "DAMPIERRE": {
@@ -8065,7 +8029,7 @@
       "reserve_secondaire_max_mw": 160,
       "sources": {
         "nb_tranches": "src/assets/units.json",
-        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16"
+        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07"
       }
     },
     "FESSENHEIM": {
@@ -8085,7 +8049,7 @@
       "reserve_secondaire_max_mw": null,
       "sources": {
         "nb_tranches": "src/assets/units.json",
-        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16"
+        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07"
       }
     },
     "GOLFECH": {
@@ -8095,7 +8059,7 @@
       "reserve_secondaire_max_mw": 120,
       "sources": {
         "nb_tranches": "src/assets/units.json",
-        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16"
+        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07"
       }
     },
     "GRAVELINES": {
@@ -8105,7 +8069,7 @@
       "reserve_secondaire_max_mw": 240,
       "sources": {
         "nb_tranches": "src/assets/units.json",
-        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16"
+        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07"
       }
     },
     "NOGENT": {
@@ -8115,7 +8079,7 @@
       "reserve_secondaire_max_mw": 120,
       "sources": {
         "nb_tranches": "src/assets/units.json",
-        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16"
+        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07"
       }
     },
     "PALUEL": {
@@ -8125,7 +8089,7 @@
       "reserve_secondaire_max_mw": 240,
       "sources": {
         "nb_tranches": "src/assets/units.json",
-        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16"
+        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07"
       }
     },
     "PENLY": {
@@ -8135,7 +8099,7 @@
       "reserve_secondaire_max_mw": 120,
       "sources": {
         "nb_tranches": "src/assets/units.json",
-        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16"
+        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07"
       }
     },
     "ST ALBAN": {
@@ -8145,7 +8109,7 @@
       "reserve_secondaire_max_mw": 120,
       "sources": {
         "nb_tranches": "src/assets/units.json",
-        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16"
+        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07"
       }
     },
     "ST LAURENT": {
@@ -8155,7 +8119,7 @@
       "reserve_secondaire_max_mw": 80,
       "sources": {
         "nb_tranches": "src/assets/units.json",
-        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16"
+        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07"
       }
     },
     "TRICASTIN": {
@@ -8165,17 +8129,28 @@
       "reserve_secondaire_max_mw": 160,
       "sources": {
         "nb_tranches": "src/assets/units.json",
-        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-11-16"
+        "caracteristiques": "Calculé à partir de : OpenData EDF — Centrales de production nucléaire d'EDF SA (https://opendata.edf.fr/datasets/centrales-de-production-nucleaire-edf), récupéré le 2026-12-07"
       }
+    }
+  },
+  "_meta_production": {
+    "source": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2",
+    "fichier": "production_nucleaire.csv",
+    "genere_le": "2026-12-07T14:51+01:00",
+    "premiere_heure_utc": "2014-12-31T23:00:00+00:00",
+    "derniere_heure_utc": "2026-12-02T22:00:00+00:00",
+    "definitions": {
+      "production_annuelle_mwh": "Somme des moyennes horaires de l'année (année de Paris), en MWh.",
+      "production_couverture": "Part des heures de service de l'année présentes dans le CSV (1 = année complète). Service : de la 1re heure publiée par RTE (si postérieure au début du fichier) à l'arrêt définitif."
     }
   },
   "_meta": {
     "derniere_publication": "2026-05-07",
-    "genere_le": "2026-11-16T16:19+01:00"
+    "genere_le": "2026-12-07T14:50+01:00"
   },
   "_meta_indicateurs": {
-    "source": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-11-16",
-    "calcule_le": "2026-11-16T16:19+01:00",
+    "source": "Calcul P17 à partir des indisponibilités EDF (OpenData EDF — Indisponibilités des moyens de production de EDF SA, API — https://opendata.edf.fr/datasets/indisponibilites-des-moyens-de-production-edf-sa), récupéré le 2026-12-07",
+    "calcule_le": "2026-12-07T14:50+01:00",
     "derniere_publication_api": "2026-05-07",
     "dedup": "base_id",
     "nb_evenements": 12071,
@@ -8185,17 +8160,6 @@
       "jours_arret": "Jours d'arrêt dans l'année (découpage au 1er janvier, heure de Paris). Si planned et fortuitous se chevauchent, les jours comptent en planned.",
       "planifie_futur": "Arrêts publiés dont la partie future commence après calcule_le.",
       "annees": "De max(2015, 1re indisponibilité du réacteur) à l'année de calcule_le ou de l'arrêt définitif. L'année en cours est partielle."
-    }
-  },
-  "_meta_production": {
-    "source": "RTE, production réalisée par groupe de production (https://data.rte-france.com), fichier production_nucleaire.csv du Groupe 2",
-    "fichier": "production_nucleaire.csv",
-    "genere_le": "2026-12-07T14:08+01:00",
-    "premiere_heure_utc": "2014-12-31T23:00:00+00:00",
-    "derniere_heure_utc": "2026-12-02T22:00:00+00:00",
-    "definitions": {
-      "production_annuelle_mwh": "Somme des moyennes horaires de l'année (année de Paris), en MWh.",
-      "production_couverture": "Part des heures de service de l'année présentes dans le CSV (1 = année complète). Service : de la 1re heure publiée par RTE (si postérieure au début du fichier) à l'arrêt définitif."
     }
   }
 }
