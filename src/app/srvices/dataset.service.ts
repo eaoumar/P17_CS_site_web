@@ -622,6 +622,8 @@ export class DatasetService {
   /**
    * Production totale (parc ou centrale) sur la période. Un point vaut null si
    * aucun réacteur n'a de donnée ; sinon c'est la somme des réacteurs connus.
+   * Somme NETTE : la consommation des réacteurs à l'arrêt (valeurs négatives)
+   * est déduite, comme dans eCO2mix.
    */
   getTotalRealProductionSeries(
     dateFrom: string, dateTo: string, centrale?: string
@@ -632,7 +634,7 @@ export class DatasetService {
         return this.buildTimestamps(dateFrom, dateTo).map(ts => {
           let total: number | null = null;
           for (const nom of noms) {
-            const p = this.productionA(h, j, nom, ts);
+            const p = this.productionA(h, j, nom, ts, true);
             if (p) total = (total ?? 0) + p.mw;
           }
           return [ts, total] as [number, number | null];
@@ -644,23 +646,25 @@ export class DatasetService {
   /**
    * Valeur horaire si disponible, sinon moyenne du jour de Paris, sinon null.
    * Une valeur négative (réacteur à l'arrêt qui consomme pour ses auxiliaires)
-   * est affichée 0 ; les totaux annuels de la fiche gardent la valeur nette.
+   * est affichée 0 pour un réacteur seul ; net = true la garde (sommes de site
+   * ou du parc, comme eCO2mix). Les totaux annuels de la fiche sont aussi nets.
    */
   private productionA(
-    h: ProductionHoraireFichier | null, j: ProductionJournaliereFichier | null, nom: string, ts: number
+    h: ProductionHoraireFichier | null, j: ProductionJournaliereFichier | null, nom: string, ts: number,
+    net = false
   ): ProductionPoint | null {
     const serieH = h?.unites[nom];
     if (h && serieH) {
       const i = Math.floor((ts - Date.parse(h.debut_utc)) / (h.pas_s * 1000));
       const v = i >= 0 && i < serieH.length ? serieH[i] : null;
-      if (v !== null && v !== undefined) return { mw: Math.max(0, v), resolution: 'heure' };
+      if (v !== null && v !== undefined) return { mw: net ? v : Math.max(0, v), resolution: 'heure' };
     }
     const serieJ = j?.unites[nom];
     if (j && serieJ) {
       const jour = this.jourParis(ts);
       const i = Math.round((Date.parse(`${jour}T00:00:00Z`) - Date.parse(`${j.debut}T00:00:00Z`)) / 86400000);
       const v = i >= 0 && i < serieJ.length ? serieJ[i] : null;
-      if (v !== null && v !== undefined) return { mw: Math.max(0, v), resolution: 'jour' };
+      if (v !== null && v !== undefined) return { mw: net ? v : Math.max(0, v), resolution: 'jour' };
     }
     return null;
   }
@@ -718,7 +722,7 @@ export class DatasetService {
    *  - parc : réacteurs et centrales en service, puissance installée (centrales_infos.json) ;
    *  - maintenant : puissance disponible à l'heure courante d'après les
    *    indisponibilités déclarées (events.json, mêmes règles que la carte) ;
-   *  - production : dernière heure mesurée par RTE (production_horaire.json),
+   *  - production : dernière heure mesurée par RTE (production_horaire.json), somme nette,
    *    null si le fichier est absent.
    * Les réacteurs arrêtés définitivement (Fessenheim) sont exclus partout.
    */
@@ -741,7 +745,7 @@ export class DatasetService {
             const vals = [...noms].map(nom => h.unites[nom]?.[i]);
             if (vals.every(v => v !== null && v !== undefined)) {
               production = {
-                mw: vals.reduce((t: number, v) => t + Math.max(0, v as number), 0),
+                mw: vals.reduce((t: number, v) => t + (v as number), 0),
                 instant: new Date(Date.parse(h.debut_utc) + i * h.pas_s * 1000).toISOString()
               };
             }
