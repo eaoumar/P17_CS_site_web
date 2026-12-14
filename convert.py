@@ -298,7 +298,12 @@ def load_outages(csv_path):
         f = open(csv_path, encoding='latin-1')
 
     with f:
-        reader = csv.DictReader(f, delimiter=',')
+        # Le CSV OpenData d'EDF est séparé par des virgules, celui du dépôt
+        # Opendata-P28 (generate_csv_final.py) par des points-virgules.
+        entete = f.readline()
+        f.seek(0)
+        sep = ';' if entete.count(';') > entete.count(',') else ','
+        reader = csv.DictReader(f, delimiter=sep)
         for row in reader:
             pub_id = row.get('publication_id', '').strip()
             if not pub_id:
