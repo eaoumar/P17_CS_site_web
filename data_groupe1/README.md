@@ -29,7 +29,25 @@ La commande enchaîne quatre étapes, dans l'ordre, et s'arrête à la première
 Options :
 - `--sans-convert` : garde la disponibilité actuelle ;
 - `--sans-production` : n'utilise pas de CSV ;
-- `--csv CHEMIN` : utilise ce CSV plutôt que celui de `chemins_locaux.json`.
+- `--csv CHEMIN` : utilise ce CSV plutôt que celui de `chemins_locaux.json` ;
+- `--indispo-csv CHEMIN` : lit les indisponibilités dans ce CSV au lieu de l'API EDF, même si un token existe (étapes 1 et 3).
+
+### Indisponibilités : CSV corrigé d'Opendata-P28 (depuis le 14/12/2026)
+
+Le jeu OpenData d'EDF est le CSV construit par le projet au semestre 6 (dépôt [Opendata-P28](https://github.com/Bsbechir/Opendata-P28/tree/groupe-a-data), `output/indisponibilites_nucleaire_final.csv`). La version publiée en mai 2026 perdait les prolongations d'arrêt : son dédoublonnage gardait la première version de chaque arrêt au lieu de la dernière. Bechir l'a corrigé le 11/12/2026 (commit `d0d1bae`). En attendant qu'EDF republie le jeu, le site utilise ce CSV corrigé :
+
+```bash
+python data_groupe1/mettre_a_jour.py --indispo-csv CHEMIN/Opendata-P28/output/indisponibilites_nucleaire_final.csv
+```
+
+Le séparateur `;` de ce CSV est reconnu automatiquement. Sans `--indispo-csv`, un token EDF remettrait les données de mai. Effet mesuré au pas journalier, sur 247 894 jours-réacteur de 2015 à 2026 :
+
+| Écart avec la production RTE | Jeu OpenData de mai | CSV corrigé |
+|---|---|---|
+| Disponibilité déclarée 0, production > 100 MW | 2,65 % | 0,41 % |
+| Aucun arrêt déclaré, production < 50 MW | 10,06 % | 0,20 % |
+
+Quand EDF aura republié le jeu corrigé, revenir à la commande sans `--indispo-csv`, puis mettre à jour les textes « À propos » (`ABOUT_S3_P2`, `ABOUT_S4_P1` dans `src/assets/i18n/`).
 
 ### Emplacement du CSV de production (`chemins_locaux.json`)
 

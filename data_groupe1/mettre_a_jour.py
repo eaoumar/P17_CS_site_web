@@ -19,6 +19,10 @@ Options :
   --csv CHEMIN         CSV de production à utiliser (au lieu de chemins_locaux.json)
   --sans-convert       ne relance pas convert.py (garde la disponibilité actuelle)
   --sans-production    ne relance pas build_production.py
+  --indispo-csv CHEMIN indisponibilités lues dans ce CSV au lieu de l'API EDF, même
+                       avec un token (convert.py et fiche des centrales). Sert pour le
+                       CSV corrigé du dépôt Opendata-P28 (output/indisponibilites_nucleaire_final.csv)
+                       tant qu'EDF n'a pas republié le jeu OpenData.
 
 À la fin, la liste des fichiers modifiés est affichée : ce sont eux qu'il faut
 commiter. Les gros fichiers d'entrée (CSV) ne sont jamais dans Git.
@@ -63,7 +67,16 @@ def main(argv=None) -> int:
     p.add_argument("--csv", type=Path, default=None)
     p.add_argument("--sans-convert", action="store_true")
     p.add_argument("--sans-production", action="store_true")
+    p.add_argument("--indispo-csv", type=Path, default=None)
     args = p.parse_args(argv)
+
+    if args.indispo_csv:
+        chemin = args.indispo_csv.resolve()
+        if not chemin.exists():
+            print(f"ERREUR : CSV d'indisponibilités introuvable : {chemin}", file=sys.stderr)
+            return 1
+        os.environ["P17_INDISPO_CSV"] = str(chemin)  # transmis à convert.py et build_centrales_infos.py
+        print(f"Indisponibilités : CSV imposé {chemin} (l'API EDF n'est pas utilisée)")
 
     # Vérifications avant les étapes longues
     if not args.sans_production:

@@ -192,7 +192,7 @@ def calculer_indicateurs(corresp):
         return {}, None
 
     maintenant = datetime.now(timezone.utc)
-    source = (f"Calcul P17 à partir des indisponibilités EDF ({meta['libelle']} — {meta['url']}), "
+    source = (f"Calcul P17 à partir des indisponibilités ({meta['libelle']} — {meta['url']}), "
               f"récupéré le {meta['recupere_le']}")
 
     noms_api = set(df["unit_name"]) if len(df) else set()

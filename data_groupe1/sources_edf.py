@@ -106,6 +106,7 @@ CSV_VERS_API = {
     "outage_end_dt (UTC)": "outage_end_dt_utc",
     "available capacity (MW)": "available_capacity_mw",
     "nominal capacity (MW)": "nominal_capacity_mw",
+    "publication_dt (UTC)": "publication_dt_utc",
 }
 
 
@@ -120,12 +121,33 @@ def _convert_module():
 
 def _base_id(publication_id: str) -> str:
     """
-    '-EDF-...-00010073_002' -> '-EDF-...-00010073'.
-    Dans l'API, le suffixe _NNN est le numéro de version : sans le retirer,
-    chaque version a un publication_id différent et aucune n'est dédoublonnée.
+    Clé d'une publication, identique à celle de convert.py (cle_publication) :
+    sans suffixe de version _NNN, sans préfixe EC et sans - ni _, pour que les
+    formes d'identifiant des xlsx RTE et de l'API RTE donnent la même clé.
     """
-    import re
-    return re.sub(r"_\d{3}$", "", publication_id)
+    return _convert_module().cle_publication(publication_id, None)[0]
+
+
+# CSV imposé par la variable P17_INDISPO_CSV (option --indispo-csv de mettre_a_jour.py) :
+# le CSV corrigé du dépôt Opendata-P28, utilisé tant qu'EDF n'a pas republié le jeu.
+CSV_CORRIGE_TITRE = ("CSV des indisponibilités nucléaires du projet P17, construit à partir "
+                     "des publications RTE (dépôt Opendata-P28, branche groupe-a-data, "
+                     "version corrigée du 11/12/2026)")
+CSV_CORRIGE_PAGE = "https://github.com/Bsbechir/Opendata-P28/tree/groupe-a-data"
+
+
+def _lire_csv(chemin: Path):
+    """Lit un CSV d'indisponibilités (séparateur ',' ou ';') avec les noms de colonnes de l'API."""
+    import csv
+    with open(chemin, encoding="utf-8-sig", newline="") as f:
+        entete = f.readline()
+        f.seek(0)
+        sep = ";" if entete.count(";") > entete.count(",") else ","
+        records = [{CSV_VERS_API.get(k, k): v for k, v in row.items()}
+                   for row in csv.DictReader(f, delimiter=sep)]
+    if records and "outage_type" not in records[0]:
+        raise SourceIndisponible(f"{chemin.name} n'a pas de colonne outage_type.")
+    return records
 
 
 def get_outages(dedup: str = "base_id"):
@@ -153,15 +175,25 @@ def get_outages(dedup: str = "base_id"):
         raise ValueError("dedup doit valoir 'base_id' ou 'publication_id'")
     convert = _convert_module()
 
-    cwd = os.getcwd()
-    os.chdir(ROOT)  # get_api_token lit api_config.json dans le répertoire courant
-    try:
-        token = convert.get_api_token()
-    finally:
-        os.chdir(cwd)
+    csv_impose = os.environ.get("P17_INDISPO_CSV")
+    token = None
+    if not csv_impose:
+        cwd = os.getcwd()
+        os.chdir(ROOT)  # get_api_token lit api_config.json dans le répertoire courant
+        try:
+            token = convert.get_api_token()
+        finally:
+            os.chdir(cwd)
 
     recupere_le = date.today().isoformat()
-    if token:
+    url = OUTAGES_PAGE
+    if csv_impose:
+        chemin = Path(csv_impose)
+        if not chemin.exists():
+            raise SourceIndisponible(f"CSV imposé introuvable (P17_INDISPO_CSV) : {chemin}")
+        records = _lire_csv(chemin)
+        source, libelle, url = "csv_corrige", CSV_CORRIGE_TITRE, CSV_CORRIGE_PAGE
+    elif token:
         try:
             records = convert.fetch_outages_raw(token)
         except Exception as exc:
@@ -171,11 +203,7 @@ def get_outages(dedup: str = "base_id"):
         with open(CACHE_DIR / f"indisponibilites_brutes_{recupere_le}.json", "w", encoding="utf-8") as f:
             json.dump(records, f, ensure_ascii=False)
     elif OUTAGES_CSV.exists():
-        import csv
-        with open(OUTAGES_CSV, encoding="utf-8-sig", newline="") as f:
-            records = [{CSV_VERS_API.get(k, k): v for k, v in row.items()} for row in csv.DictReader(f)]
-        if records and "outage_type" not in records[0]:
-            raise SourceIndisponible(f"{OUTAGES_CSV.name} n'a pas de colonne outage_type.")
+        records = _lire_csv(OUTAGES_CSV)
         source, libelle = "csv", f"{OUTAGES_TITRE}, fichier {OUTAGES_CSV.name}"
         recupere_le = date.fromtimestamp(OUTAGES_CSV.stat().st_mtime).isoformat()
     else:
@@ -235,7 +263,7 @@ def get_outages(dedup: str = "base_id"):
     meta = {
         "source": source,
         "libelle": libelle,
-        "url": OUTAGES_PAGE,
+        "url": url,
         "recupere_le": recupere_le,
         "nb_bruts": len(records),
         "nb_retenus": len(lignes),

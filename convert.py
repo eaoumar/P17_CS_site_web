@@ -404,10 +404,22 @@ def write_json(records, path):
 # ─── Point d'entrée principal ─────────────────────────────────────────────────
 
 def main():
-    # 1. Chargement des données : API EDF si token disponible, CSV sinon
-    token = get_api_token()
+    # 1. Chargement des données. Ordre de priorité :
+    #    a) CSV imposé par la variable P17_INDISPO_CSV (option --indispo-csv de
+    #       data_groupe1/mettre_a_jour.py), même si un token existe : sert à utiliser
+    #       le CSV corrigé du dépôt Opendata-P28 tant qu'EDF ne l'a pas republié ;
+    #    b) API EDF si token disponible ; c) CSV local donnees_edf.csv.
+    csv_impose = os.environ.get('P17_INDISPO_CSV')
+    token = None if csv_impose else get_api_token()
 
-    if token:
+    if csv_impose:
+        print(f"CSV imposé (P17_INDISPO_CSV) — chargement depuis {csv_impose} ...")
+        try:
+            outages, units_info = load_outages(csv_impose)
+        except FileNotFoundError:
+            print(f"  Fichier introuvable : {csv_impose}")
+            return
+    elif token:
         print("Token API trouvé — chargement depuis l'API EDF Open Data...")
         try:
             outages, units_info = load_outages_from_api(token)
