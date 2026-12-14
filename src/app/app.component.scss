@@ -471,7 +471,8 @@ $nav-height:  70px;                     // hauteur fixe de la barre desktop
     margin: 0 0 8px;
   }
 
-  p {
+  // > div : liste « Le site propose » (injectée en innerHTML)
+  p, > div {
     color: #475569;
     line-height: 1.7;
     margin: 0 0 8px;

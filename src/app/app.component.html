@@ -140,9 +140,10 @@
       <!-- innerHTML pour interpréter les balises <strong> dans la traduction -->
       <p [innerHTML]="'APP.ABOUT_S1_P1' | translate"></p>
       <p>{{ 'APP.ABOUT_S1_P2' | translate }}</p>
+      <div [innerHTML]="'APP.ABOUT_S1_P3' | translate"></div>
     </section>
 
-    <!-- Section 2 : présentation de l'équipe (grille 4 cartes) -->
+    <!-- Section 2 : présentation de l'équipe (grille 5 cartes) -->
     <section class="modal-section">
       <h3>{{ 'APP.ABOUT_S2_TITLE' | translate }}</h3>
       <div class="team-grid">
@@ -183,6 +184,15 @@
           </div>
         </div>
 
+        <!-- Carte membre 5 -->
+        <div class="team-card">
+          <div class="team-avatar">A</div>
+          <div class="team-info">
+            <span class="team-name">Antônio</span>
+            <span class="team-role">{{ 'APP.ABOUT_TEAM_ROLE' | translate }}</span>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -194,10 +204,12 @@
       <p [innerHTML]="'APP.ABOUT_S3_P2' | translate"></p>
     </section>
 
-    <!-- Section 4 : sources techniques (API RTE, publications REMIT) -->
+    <!-- Section 4 : sources techniques (indisponibilités, CO₂, part du nucléaire, heure UTC) -->
     <section class="modal-section">
       <h3>{{ 'APP.ABOUT_S4_TITLE' | translate }}</h3>
       <p [innerHTML]="'APP.ABOUT_S4_P1' | translate"></p>
+      <p [innerHTML]="'APP.ABOUT_S4_P2' | translate"></p>
+      <p [innerHTML]="'APP.ABOUT_S4_P3' | translate"></p>
     </section>
 
     <!-- Section 5 : disclaimer obligatoire EDF Open Data -->
