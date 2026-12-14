@@ -49,6 +49,27 @@ DATE_TO_MAIN    = _today
 DATE_FROM_MAIN  = _today - timedelta(days=60)    # ~2 mois en arrière
 
 
+# ─── Périodes d'exploitation ──────────────────────────────────────────────────
+# Réacteurs mis en service ou arrêtés définitivement pendant la période des
+# données. Hors de leur période, ils n'existent pas : aucun enregistrement dans
+# donnees*.json, et les champs from/to de units.json font que le site ne les
+# compte pas (sinon un réacteur sans déclaration est supposé à pleine puissance).
+#   (première date incluse, date d'arrêt définitif) — AAAA-MM-JJ, None = pas de borne
+PERIODES_EXPLOITATION = {
+    # Décret n° 2020-129 du 18/02/2020 : arrêts définitifs le 22/02/2020 et le 30/06/2020
+    'FESSENHEIM 1':  (None, '2020-02-22'),
+    'FESSENHEIM 2':  (None, '2020-06-30'),
+    # Premier raccordement au réseau le 21/12/2024 ; première déclaration le 18/12/2024
+    'FLAMANVILLE 3': ('2024-12-18', None),
+}
+
+
+def en_exploitation(unit, jour):
+    """True si le réacteur existe ce jour-là (date AAAA-MM-JJ)."""
+    debut, fin = PERIODES_EXPLOITATION.get(unit, (None, None))
+    return (debut is None or jour >= debut) and (fin is None or jour < fin)
+
+
 # ─── Configuration de l'API EDF Open Data ────────────────────────────────────
 # Dataset : "Indisponibilités des moyens de production de EDF SA"
 # (accessible avec les identifiants fournis par EDF)
@@ -373,7 +394,7 @@ def build_records(outages, units_info, date_from, date_to, hours_per_day):
 
             for unit in all_units:
                 nominal = units_info.get(unit, 0)
-                if nominal <= 0:
+                if nominal <= 0 or not en_exploitation(unit, current.isoformat()):
                     continue
 
                 covering  = [o for o in by_unit[unit] if o['begin'] <= ts <= o['end']]
@@ -392,6 +413,16 @@ def build_records(outages, units_info, date_from, date_to, hours_per_day):
         current += timedelta(days=1)
 
     return records
+
+
+def periode_json(unit):
+    """Champs from/to de units.json (minuit, heure de Paris, en UTC), absents si pas de borne."""
+    res = {}
+    for cle, jour in zip(('from', 'to'), PERIODES_EXPLOITATION.get(unit, (None, None))):
+        if jour:
+            d = datetime.fromisoformat(jour).replace(tzinfo=PARIS)
+            res[cle] = d.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    return res
 
 
 # ─── Écriture du fichier JSON ─────────────────────────────────────────────────
@@ -477,7 +508,8 @@ def main():
 
     # 5. units.json — réacteurs avec puissance nominale et coordonnées GPS
     units_export = sorted(
-        [{'unit': unit, 'centrale': get_centrale(unit), 'nominal': nominal, 'gps': gps_for(get_centrale(unit))}
+        [{'unit': unit, 'centrale': get_centrale(unit), 'nominal': nominal, 'gps': gps_for(get_centrale(unit)),
+          **periode_json(unit)}
          for unit, nominal in units_info.items()
          if gps_for(get_centrale(unit))],
         key=lambda x: (x['centrale'], x['unit'])

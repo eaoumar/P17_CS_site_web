@@ -491,7 +491,7 @@ export class DatasetService {
     tranches: string[],
     dateFrom: string,
     dateTo: string
-  ): Observable<{tranche: string; series: [number, number][]; nominal: number}[]> {
+  ): Observable<{tranche: string; series: [number, number | null][]; nominal: number}[]> {
     return combineLatest([this.indexedEvents$, this.units$]).pipe(
       map(([byUnit, units]) => {
         const timestamps = this.buildTimestamps(dateFrom, dateTo);
@@ -499,7 +499,11 @@ export class DatasetService {
           const unit    = (units as any[]).find(u => u.unit === name);
           const nominal = unit?.nominal ?? 0;
           const evs     = byUnit.get(name) ?? [];
-          const series: [number, number][] = timestamps.map(ts => {
+          // Hors période d'exploitation (from/to de units.json) : null = pas de point
+          const fromTs  = unit?.from ? new Date(unit.from).getTime() : -Infinity;
+          const toTs    = unit?.to   ? new Date(unit.to).getTime()   : Infinity;
+          const series: [number, number | null][] = timestamps.map(ts => {
+            if (ts < fromTs || ts > toTs) return [ts, null];
             const covering = evs.filter(e => e.b <= ts && e.e >= ts);
             return [ts, covering.length > 0 ? Math.min(...covering.map(e => e.a)) : nominal];
           });

@@ -76,11 +76,11 @@ export class HistogramComponent implements OnInit, OnDestroy {
   selectedCentrale = '';
 
   // Données de la centrale sélectionnée : son nom + la liste de ses tranches
-  // (issues de donnees_daily.json via chargerTranchesPourCentrale).
-  selectedCentraleData: { centrale: string; tranches: Dispo[] } | null = null;
+  // (issues de units.json via chargerTranchesPourCentrale).
+  selectedCentraleData: { centrale: string; tranches: { centrale: string; tranche: string }[] } | null = null;
 
   // Toutes les centrales disponibles (une entrée dédupliquée par centrale).
-  centralesData: Dispo[] = [];
+  centralesData: { centrale: string }[] = [];
 
   // Liste des tranches cochées par l'utilisateur pour la comparaison.
   // Ex : ['T1', 'T3']. Vide = mode total.
@@ -110,7 +110,8 @@ export class HistogramComponent implements OnInit, OnDestroy {
   // sans re-requête (ex: changement de langue).
   private totalSeries:    [number, number][]  = [];
   private nominalSeries:  [number, number][] = [];
-  private tranchesData:   { tranche: string; series: [number, number][]; nominal: number }[] = [];
+  // null = réacteur hors exploitation à ce point (pas encore en service ou fermé)
+  private tranchesData:   { tranche: string; series: [number, number | null][]; nominal: number }[] = [];
   // Production réelle RTE de la tranche affichée seule (null = pas de courbe).
   private productionSeries: [number, number | null][] | null = null;
 
@@ -441,11 +442,12 @@ export class HistogramComponent implements OnInit, OnDestroy {
 
     // Série en tirets pour la puissance nominale de chaque tranche
     const nominalSeries: Highcharts.SeriesOptionsType[] = this.tranchesData
-      .filter(td => td.nominal > 0 && td.series.length >= 2)
-      .map((td, i) => {
-        const color = this.SERIES_COLORS[i % this.SERIES_COLORS.length];
-        const start = td.series[0][0];
-        const end   = td.series[td.series.length - 1][0];
+      .map(td => ({ td, pts: td.series.filter(([, v]) => v !== null) }))   // période d'exploitation seulement
+      .filter(({ td, pts }) => td.nominal > 0 && pts.length >= 2)
+      .map(({ td, pts }, i) => {
+        const color = this.SERIES_COLORS[this.tranchesData.indexOf(td) % this.SERIES_COLORS.length];
+        const start = pts[0][0];
+        const end   = pts[pts.length - 1][0];
         return {
           type:               'line',
           name:               isSingle ? `${nominalLabel} (${td.nominal} MW)` : `${td.tranche} — ${nominalLabel}`,
@@ -519,42 +521,33 @@ export class HistogramComponent implements OnInit, OnDestroy {
   // ─── Chargement des listes (centrales & tranches) ─────────────────────────
 
   /**
-   * Charge la liste de toutes les centrales disponibles depuis
-   * donnees_daily.json (plus léger que donnees.json).
-   * Déduplique par nom de centrale via un Set pour la liste déroulante.
+   * Charge la liste de toutes les centrales depuis units.json : tous les
+   * réacteurs connus, y compris ceux arrêtés définitivement (Fessenheim),
+   * absents de donnees_daily.json qui ne couvre que les derniers mois.
+   * Une entrée par centrale pour la liste déroulante.
    */
   private chargerCentrales(): void {
-    (this.datasetService as any).getDailyRecords({}).subscribe({
-      next: (data: any) => {
-        const records: any[] = data.results || data;
+    this.datasetService.getUnits().subscribe({
+      next: (units: any[]) => {
         const seen = new Set<string>();
-        // On ne garde que le premier enregistrement par centrale (déduplique)
-        this.centralesData = records.filter((r: any) => {
-          if (!r.centrale || seen.has(r.centrale)) return false;
-          seen.add(r.centrale);
-          return true;
-        });
+        this.centralesData = units
+          .filter(u => u.centrale && !seen.has(u.centrale) && seen.add(u.centrale))
+          .map(u => ({ centrale: u.centrale }));
       },
       error: () => {} // silencieux : la liste restera vide
     });
   }
 
   /**
-   * Charge la liste des tranches pour une centrale donnée.
-   * Filtre sur donnees_daily.json (plus léger, granularité suffisante
-   * pour les listes de sélection).
-   * Déduplique par nom de tranche (T1, T2, etc.).
+   * Charge la liste des tranches d'une centrale depuis units.json
+   * (même source que les courbes de disponibilité).
    */
   private chargerTranchesPourCentrale(centrale: string): void {
-    (this.datasetService as any).getDailyRecords({ centrale: [centrale] }).subscribe({
-      next: (data: any) => {
-        const records: any[] = data.results || data;
-        const seen = new Set<string>();
-        const tranches = records.filter((r: any) => {
-          if (!r.tranche || seen.has(r.tranche)) return false;
-          seen.add(r.tranche);
-          return true;
-        });
+    this.datasetService.getUnits().subscribe({
+      next: (units: any[]) => {
+        const tranches = units
+          .filter(u => u.centrale === centrale)
+          .map(u => ({ centrale, tranche: u.unit }));
         this.selectedCentraleData = { centrale, tranches };
       },
       error: () => {}
@@ -664,7 +657,7 @@ export class HistogramComponent implements OnInit, OnDestroy {
       // Mode total : une ligne par timestamp
       const lines = ['Date,Puissance disponible (MW)'];
       for (const [ts, mw] of this.totalSeries) {
-        lines.push(`${new Date(ts).toISOString().split('T')[0]},${mw}`);
+        lines.push(`${new Date(ts).toISOString().split('T')[0]},${mw ?? ''}`);
       }
       const filename = this.selectedCentrale
         ? `disponibilite_totale_${this.selectedCentrale.toLowerCase()}.csv`
@@ -694,7 +687,7 @@ export class HistogramComponent implements OnInit, OnDestroy {
         // Pour chaque tranche, chercher la valeur à ce timestamp (ou '' si absente)
         const vals = this.tranchesData.map(td => {
           const pt = td.series.find(([t]) => t === ts);
-          return pt !== undefined ? pt[1] : '';
+          return pt?.[1] ?? '';
         });
         lines.push([dateStr, ...vals].join(','));
       }
