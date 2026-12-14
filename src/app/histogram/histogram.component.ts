@@ -314,7 +314,11 @@ export class HistogramComponent implements OnInit, OnDestroy {
       chart: { zooming: { type: 'x' }, backgroundColor: '#FFFFFF' },
       title:    { text: chartTitle,    style: { color: '#003366', fontWeight: 'bold' } },
       subtitle: { text: chartSubtitle, style: { color: '#003366' } },
-      xAxis: { type: 'datetime', labels: { style: { color: '#003366' } } },
+      // Highcharts affiche les dates en UTC (par défaut) : on l'indique sur l'axe
+      xAxis: {
+        type: 'datetime', labels: { style: { color: '#003366' } },
+        title: { text: this.translate.instant('HISTOGRAM.X_AXIS_TITLE'), style: { color: '#003366' } }
+      },
       yAxis: {
         title:  { text: yAxisTitle, style: { color: '#003366' } },
         labels: { style: { color: '#003366' } },
@@ -349,7 +353,7 @@ export class HistogramComponent implements OnInit, OnDestroy {
         } as Highcharts.SeriesLineOptions] : [])
       ],
       tooltip: {
-        xDateFormat:  '%e %B %Y %H:%M',
+        xDateFormat:  '%e %B %Y %H:%M UTC',
         shared:       true,
         useHTML:      true,
         headerFormat: '<small>{point.key}</small><br/>',
@@ -495,7 +499,11 @@ export class HistogramComponent implements OnInit, OnDestroy {
       chart: { zooming: { type: 'x' }, backgroundColor: '#FFFFFF' },
       title:    { text: chartTitle,    style: { color: '#003366', fontWeight: 'bold' } },
       subtitle: { text: chartSubtitle, style: { color: '#003366' } },
-      xAxis: { type: 'datetime', labels: { style: { color: '#003366' } } },
+      // Highcharts affiche les dates en UTC (par défaut) : on l'indique sur l'axe
+      xAxis: {
+        type: 'datetime', labels: { style: { color: '#003366' } },
+        title: { text: this.translate.instant('HISTOGRAM.X_AXIS_TITLE'), style: { color: '#003366' } }
+      },
       yAxis: {
         title:  { text: yAxisTitle, style: { color: '#003366' } },
         labels: { style: { color: '#003366' } },
@@ -504,7 +512,7 @@ export class HistogramComponent implements OnInit, OnDestroy {
       legend: { enabled: true, itemStyle: { color: '#003366' } },
       series: [...series, ...nominalSeries, ...productionLine],
       tooltip: {
-        xDateFormat:  '%e %B %Y %H:%M',
+        xDateFormat:  '%e %B %Y %H:%M UTC',
         shared:       true,
         useHTML:      true,
         headerFormat: '<small>{point.key}</small><br/>',

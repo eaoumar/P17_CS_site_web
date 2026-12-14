@@ -25,6 +25,7 @@
       "CHART_SUBTITLE": "Cliquez et glissez pour zoomer",
       "CHART_SUBTITLE_TOUCH": "Pincez pour zoomer",
       "Y_AXIS_TITLE": "Puissance Disponible (MW)",
+      "X_AXIS_TITLE": "Heure UTC",
       "PERIODE_LABEL": "Période",
       "DATE_FROM": "Du",
       "DATE_TO": "Au",
