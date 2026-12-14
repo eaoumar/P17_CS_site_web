@@ -114,6 +114,8 @@ export class HistogramComponent implements OnInit, OnDestroy {
   private tranchesData:   { tranche: string; series: [number, number | null][]; nominal: number }[] = [];
   // Production réelle RTE de la tranche affichée seule (null = pas de courbe).
   private productionSeries: [number, number | null][] | null = null;
+  // Production réelle RTE du site (ou du parc) en mode total (null = pas de courbe).
+  private totalProductionSeries: [number, number | null][] | null = null;
 
   // ─── Highcharts ──────────────────────────────────────────────────────────
 
@@ -270,10 +272,17 @@ export class HistogramComponent implements OnInit, OnDestroy {
 
     const from = this.dateFrom || this.minDate;
     const to   = this.dateTo   || this.maxDate;
-    this.chartSub = this.datasetService.getTotalProductionSeries(from, to, this.selectedCentrale || undefined).subscribe({
-      next: ({ series, nominalSeries }) => {
+    const centrale = this.selectedCentrale || undefined;
+    // Production réelle RTE : somme des réacteurs du site (ou du parc), mêmes timestamps
+    this.chartSub = combineLatest([
+      this.datasetService.getTotalProductionSeries(from, to, centrale),
+      this.datasetService.getTotalRealProductionSeries(from, to, centrale)
+    ]).subscribe({
+      next: ([{ series, nominalSeries }, production]) => {
         this.totalSeries   = series;
         this.nominalSeries = nominalSeries;
+        // Sans fichier de production (ou hors période couverte) : pas de courbe
+        this.totalProductionSeries = production.some(([, v]) => v !== null) ? production : null;
         this.afficherProductionTotale(series);
         setTimeout(() => { this.isChartLoading = false; }, 0);
       },
@@ -330,7 +339,14 @@ export class HistogramComponent implements OnInit, OnDestroy {
           type: 'line', name: nominalLabel, data: this.nominalSeries,
           color: '#12356D', dashStyle: 'Dash', lineWidth: 1.5,
           marker: { enabled: false }, step: 'left'
-        }
+        },
+        // Production réelle RTE (Groupe 2) : somme des réacteurs ayant une donnée
+        // à chaque point ; les trous (null) restent des trous.
+        ...(this.totalProductionSeries ? [{
+          type: 'line', name: this.translate.instant('HISTOGRAM.PRODUCTION_LABEL'),
+          data: this.totalProductionSeries,
+          color: '#16A34A', lineWidth: 2, marker: { enabled: false }, zIndex: 2
+        } as Highcharts.SeriesLineOptions] : [])
       ],
       tooltip: {
         xDateFormat:  '%e %B %Y %H:%M',
@@ -655,10 +671,12 @@ export class HistogramComponent implements OnInit, OnDestroy {
   exportCSV(): void {
     if (this.isTotalMode) {
       // Mode total : une ligne par timestamp
-      const lines = ['Date,Puissance disponible (MW)'];
-      for (const [ts, mw] of this.totalSeries) {
-        lines.push(`${new Date(ts).toISOString().split('T')[0]},${mw ?? ''}`);
-      }
+      const prod  = this.totalProductionSeries;
+      const lines = [prod ? 'Date,Puissance disponible (MW),Production réelle RTE (MW)' : 'Date,Puissance disponible (MW)'];
+      this.totalSeries.forEach(([ts, mw], i) => {
+        const ligne = `${new Date(ts).toISOString().split('T')[0]},${mw ?? ''}`;
+        lines.push(prod ? `${ligne},${prod[i]?.[1] != null ? Math.round(prod[i][1]!) : ''}` : ligne);
+      });
       const filename = this.selectedCentrale
         ? `disponibilite_totale_${this.selectedCentrale.toLowerCase()}.csv`
         : 'disponibilite_totale_france.csv';

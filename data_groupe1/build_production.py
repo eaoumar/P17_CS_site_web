@@ -128,6 +128,20 @@ def grille_complete(h: pd.DataFrame) -> pd.DataFrame:
     return h.reindex(toutes)
 
 
+def retirer_heures_toutes_nulles(h: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    """Heures où TOUS les réacteurs renseignés valent exactement 0 → NaN.
+
+    Un parc entier à 0 MW n'arrive jamais : ce sont des trous du fichier RTE
+    remplis par des zéros (ex. toute la journée du 06/01/2022). Les laisser
+    ferait chuter les courbes à 0 et compterait ces heures comme couvertes.
+    """
+    renseignes = h.notna().sum(axis=1)
+    nulles = (renseignes >= 10) & (h.fillna(0) == 0).all(axis=1)
+    h = h.copy()
+    h.loc[nulles] = float("nan")
+    return h, int(nulles.sum())
+
+
 def en_liste(serie: pd.Series):
     return [None if pd.isna(v) else int(round(v)) for v in serie]
 
@@ -282,6 +296,9 @@ def main(argv=None) -> int:
         return 1
 
     h = grille_complete(horaire(df))
+    h, nb_nulles = retirer_heures_toutes_nulles(h)
+    if nb_nulles:
+        print(f"  {nb_nulles} heures où tous les réacteurs valent 0 (trous du fichier RTE) : traitées comme absentes")
 
     # Contrôles signalés (données gardées telles quelles)
     negatives = int((df["production_mw"] < 0).sum())
