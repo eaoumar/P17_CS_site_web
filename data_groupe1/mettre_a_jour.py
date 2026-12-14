@@ -20,7 +20,8 @@ Options :
   --sans-convert       ne relance pas convert.py (garde la disponibilité actuelle)
   --sans-production    ne relance pas build_production.py
   --indispo-csv CHEMIN indisponibilités lues dans ce CSV au lieu de l'API EDF, même
-                       avec un token (convert.py et fiche des centrales). Sert pour le
+                       avec un token (convert.py et fiche des centrales). Sans l'option : clé
+                       "indispo_csv" de data_groupe1/chemins_locaux.json. Sert pour le
                        CSV corrigé du dépôt Opendata-P28 (output/indisponibilites_nucleaire_final.csv)
                        tant qu'EDF n'a pas republié le jeu OpenData.
 
@@ -70,13 +71,16 @@ def main(argv=None) -> int:
     p.add_argument("--indispo-csv", type=Path, default=None)
     args = p.parse_args(argv)
 
-    if args.indispo_csv:
-        chemin = args.indispo_csv.resolve()
-        if not chemin.exists():
-            print(f"ERREUR : CSV d'indisponibilités introuvable : {chemin}", file=sys.stderr)
+    chemin_indispo, origine_indispo = chemins_locaux.indispo_csv(args.indispo_csv)
+    if chemin_indispo:
+        if not chemin_indispo.exists():
+            print(f"ERREUR : CSV d'indisponibilités introuvable : {chemin_indispo} ({origine_indispo}).",
+                  file=sys.stderr)
             return 1
-        os.environ["P17_INDISPO_CSV"] = str(chemin)  # transmis à convert.py et build_centrales_infos.py
-        print(f"Indisponibilités : CSV imposé {chemin} (l'API EDF n'est pas utilisée)")
+        os.environ["P17_INDISPO_CSV"] = str(chemin_indispo)  # transmis à convert.py et build_centrales_infos.py
+        print(f"Indisponibilités : {chemin_indispo} ({origine_indispo}) ; l'API EDF n'est pas utilisée")
+    else:
+        print("Indisponibilités : API EDF si token, sinon donnees_edf.csv (aucun CSV dans --indispo-csv ni dans chemins_locaux.json)")
 
     # Vérifications avant les étapes longues
     if not args.sans_production:

@@ -21,6 +21,7 @@ import csv
 import json
 import os
 import re
+import sys
 import urllib.request
 import urllib.parse
 from collections import defaultdict
@@ -405,15 +406,18 @@ def write_json(records, path):
 
 def main():
     # 1. Chargement des données. Ordre de priorité :
-    #    a) CSV imposé par la variable P17_INDISPO_CSV (option --indispo-csv de
-    #       data_groupe1/mettre_a_jour.py), même si un token existe : sert à utiliser
+    #    a) CSV imposé : option --indispo-csv de data_groupe1/mettre_a_jour.py
+    #       (variable P17_INDISPO_CSV) ou clé "indispo_csv" de
+    #       data_groupe1/chemins_locaux.json, même si un token existe. Sert à utiliser
     #       le CSV corrigé du dépôt Opendata-P28 tant qu'EDF ne l'a pas republié ;
     #    b) API EDF si token disponible ; c) CSV local donnees_edf.csv.
-    csv_impose = os.environ.get('P17_INDISPO_CSV')
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data_groupe1'))
+    import chemins_locaux
+    csv_impose, origine = chemins_locaux.indispo_csv()
     token = None if csv_impose else get_api_token()
 
     if csv_impose:
-        print(f"CSV imposé (P17_INDISPO_CSV) — chargement depuis {csv_impose} ...")
+        print(f"CSV imposé ({origine}) — chargement depuis {csv_impose} ...")
         try:
             outages, units_info = load_outages(csv_impose)
         except FileNotFoundError:

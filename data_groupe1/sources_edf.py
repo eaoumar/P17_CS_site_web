@@ -128,7 +128,7 @@ def _base_id(publication_id: str) -> str:
     return _convert_module().cle_publication(publication_id, None)[0]
 
 
-# CSV imposé par la variable P17_INDISPO_CSV (option --indispo-csv de mettre_a_jour.py) :
+# CSV imposé (option --indispo-csv de mettre_a_jour.py ou clé "indispo_csv" de chemins_locaux.json) :
 # le CSV corrigé du dépôt Opendata-P28, utilisé tant qu'EDF n'a pas republié le jeu.
 CSV_CORRIGE_TITRE = ("CSV des indisponibilités nucléaires du projet P17, construit à partir "
                      "des publications RTE (dépôt Opendata-P28, branche groupe-a-data, "
@@ -175,7 +175,11 @@ def get_outages(dedup: str = "base_id"):
         raise ValueError("dedup doit valoir 'base_id' ou 'publication_id'")
     convert = _convert_module()
 
-    csv_impose = os.environ.get("P17_INDISPO_CSV")
+    import sys
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    import chemins_locaux
+    csv_impose, origine = chemins_locaux.indispo_csv()
     token = None
     if not csv_impose:
         cwd = os.getcwd()
@@ -190,7 +194,7 @@ def get_outages(dedup: str = "base_id"):
     if csv_impose:
         chemin = Path(csv_impose)
         if not chemin.exists():
-            raise SourceIndisponible(f"CSV imposé introuvable (P17_INDISPO_CSV) : {chemin}")
+            raise SourceIndisponible(f"CSV imposé introuvable ({origine}) : {chemin}")
         records = _lire_csv(chemin)
         source, libelle, url = "csv_corrige", CSV_CORRIGE_TITRE, CSV_CORRIGE_PAGE
     elif token:

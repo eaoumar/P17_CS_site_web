@@ -30,33 +30,44 @@ Options :
 - `--sans-convert` : garde la disponibilité actuelle ;
 - `--sans-production` : n'utilise pas de CSV ;
 - `--csv CHEMIN` : utilise ce CSV plutôt que celui de `chemins_locaux.json` ;
-- `--indispo-csv CHEMIN` : lit les indisponibilités dans ce CSV au lieu de l'API EDF, même si un token existe (étapes 1 et 3).
+- `--indispo-csv CHEMIN` : lit les indisponibilités dans ce CSV au lieu de l'API EDF, même si un token existe (étapes 1 et 3). Sans cette option, la clé `indispo_csv` de `chemins_locaux.json` est utilisée si elle existe.
 
 ### Indisponibilités : CSV corrigé d'Opendata-P28 (depuis le 14/12/2026)
 
 Le jeu OpenData d'EDF est le CSV construit par le projet au semestre 6 (dépôt [Opendata-P28](https://github.com/Bsbechir/Opendata-P28/tree/groupe-a-data), `output/indisponibilites_nucleaire_final.csv`). La version publiée en mai 2026 perdait les prolongations d'arrêt : son dédoublonnage gardait la première version de chaque arrêt au lieu de la dernière. Bechir l'a corrigé le 11/12/2026 (commit `d0d1bae`). En attendant qu'EDF republie le jeu, le site utilise ce CSV corrigé :
 
+Indiquer une fois son emplacement dans `chemins_locaux.json` (clé `indispo_csv`, voir plus bas), puis lancer `python data_groupe1/mettre_a_jour.py` comme d'habitude. On peut aussi le passer ponctuellement :
+
 ```bash
-python data_groupe1/mettre_a_jour.py --indispo-csv CHEMIN/Opendata-P28/output/indisponibilites_nucleaire_final.csv
+python data_groupe1/mettre_a_jour.py --indispo-csv CHEMIN/indisponibilites_nucleaire_final.csv
 ```
 
-Le séparateur `;` de ce CSV est reconnu automatiquement. Sans `--indispo-csv`, un token EDF remettrait les données de mai. Effet mesuré au pas journalier, sur 247 894 jours-réacteur de 2015 à 2026 :
+Le séparateur `;` de ce CSV est reconnu automatiquement. Sans `indispo_csv` ni `--indispo-csv`, un token EDF remettrait les données de mai. `convert.py` et `build_centrales_infos.py` lancés seuls lisent aussi la clé `indispo_csv`. Effet mesuré au pas journalier, sur 247 894 jours-réacteur de 2015 à 2026 :
 
 | Écart avec la production RTE | Jeu OpenData de mai | CSV corrigé |
 |---|---|---|
 | Disponibilité déclarée 0, production > 100 MW | 2,65 % | 0,41 % |
 | Aucun arrêt déclaré, production < 50 MW | 10,06 % | 0,20 % |
 
-Quand EDF aura republié le jeu corrigé, revenir à la commande sans `--indispo-csv`, puis mettre à jour les textes « À propos » (`ABOUT_S3_P2`, `ABOUT_S4_P1` dans `src/assets/i18n/`).
+Quand EDF aura republié le jeu corrigé, supprimer la clé `indispo_csv` de `chemins_locaux.json`, puis mettre à jour les textes « À propos » (`ABOUT_S3_P2`, `ABOUT_S4_P1` dans `src/assets/i18n/`).
 
-### Emplacement du CSV de production (`chemins_locaux.json`)
+### Emplacement des CSV locaux (`chemins_locaux.json`)
 
 Le CSV du Groupe 2 (`production_nucleaire.csv`, plus de 200 Mo) **n'est pas dans Git**. Le site n'en a pas besoin : il lit les JSON qu'on en tire, qui pèsent environ 1,4 Mo. Ils doivent en revanche être dans Git, car Vercel ne lance pas Python.
 
 Chaque membre de l'équipe indique une seule fois où se trouve le CSV sur son ordinateur :
 
 1. copier `data_groupe1/chemins_locaux.exemple.json` en `data_groupe1/chemins_locaux.json` ;
-2. y mettre son propre chemin, par exemple `"production_csv": "C:/Users/.../production_nucleaire.csv"`.
+2. y mettre ses propres chemins, avec des `/` :
+
+```json
+{
+  "production_csv": "C:/Users/.../production_nucleaire.csv",
+  "indispo_csv": "C:/Users/.../indisponibilites_nucleaire_final.csv"
+}
+```
+
+`indispo_csv` est le CSV corrigé d'Opendata-P28 : tant qu'il est indiqué, l'API EDF n'est pas utilisée pour les indisponibilités.
 
 `chemins_locaux.json` n'est pas versionné, comme `api_config.json`. Quand le Groupe 2 livre un nouveau CSV, il suffit de remplacer le fichier au même endroit, ou de changer le chemin, puis de relancer `mettre_a_jour.py`.
 

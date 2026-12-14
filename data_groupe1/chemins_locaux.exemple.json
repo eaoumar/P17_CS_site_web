@@ -1,4 +1,6 @@
 {
   "_aide": "Copier ce fichier en chemins_locaux.json (non versionné) et y mettre les chemins de VOTRE ordinateur. Barres obliques / acceptées sous Windows.",
-  "production_csv": "C:/Users/VOTRE_NOM/Downloads/production_nucleaire/production_nucleaire.csv"
+  "production_csv": "C:/Users/VOTRE_NOM/Downloads/production_nucleaire/production_nucleaire.csv",
+  "_aide_indispo": "CSV corrigé du dépôt Opendata-P28 (output/indisponibilites_nucleaire_final.csv), utilisé au lieu de l'API EDF tant qu'EDF n'a pas republié le jeu. Supprimer la ligne pour revenir à l'API.",
+  "indispo_csv": "C:/Users/VOTRE_NOM/Downloads/indisponibilites_nucleaire_final.csv"
 }
