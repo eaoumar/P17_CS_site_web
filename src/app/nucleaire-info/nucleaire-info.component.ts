@@ -10,9 +10,8 @@
 //
 //   Le contenu textuel est entièrement géré par les fichiers de
 //   traduction (src/assets/i18n/fr.json et en.json) via le pipe
-//   | translate. Ce composant TypeScript ne contient donc aucune
-//   logique de données : il se limite à déclarer la liste des étapes
-//   (steps) qui est itérée dans le template avec *ngFor.
+//   | translate. Les chiffres clés (section 5) sont calculés depuis les
+//   données du site via DatasetService.getChiffresParc().
 // ============================================================
 
 import { Component } from '@angular/core';
@@ -20,7 +19,9 @@ import { CommonModule, registerLocaleData } from '@angular/common';
 import localeFr from '@angular/common/locales/fr';
 import localeEn from '@angular/common/locales/en';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { MOYENS_CO2, SOURCE_CO2_EDF, SOURCE_CO2_GIEC } from '../co2';
+import { Observable } from 'rxjs';
+import { CO2_NUCLEAIRE_G_KWH, MOYENS_CO2, SOURCE_CO2_EDF, SOURCE_CO2_GIEC } from '../co2';
+import { ChiffresParc, DatasetService } from '../srvices/dataset.service';
 
 registerLocaleData(localeFr, 'fr');  // séparateur de milliers des nombres (pipe number)
 registerLocaleData(localeEn, 'en');
@@ -61,7 +62,28 @@ export class NucleaireInfoComponent {
   readonly sourceGiec = SOURCE_CO2_GIEC;
   private readonly co2Max = Math.max(...MOYENS_CO2.map(m => m.g));
 
-  constructor(public translate: TranslateService) {}
+  /**
+   * Chiffres clés : parc en service et état « en ce moment », calculés depuis
+   * les fichiers du site à l'ouverture de la page (voir DatasetService.getChiffresParc).
+   */
+  readonly chiffres$: Observable<ChiffresParc>;
+  readonly co2FacteurG = CO2_NUCLEAIRE_G_KWH;
+
+  /**
+   * Part du nucléaire dans la production d'électricité française : non
+   * calculable avec nos données (production des autres filières absente).
+   * Valeur du Bilan électrique RTE, à mettre à jour chaque année (février).
+   */
+  readonly partNucleaire = {
+    pourcent: 68,     // 68,1 % : 373,0 TWh sur 547,5 TWh produits en France
+    twh: 373,
+    annee: 2025,
+    url: 'https://assets.rte-france.com/prod/public/2026-02/Bilan-electrique-2025-principaux-resultats.pdf'
+  };
+
+  constructor(public translate: TranslateService, datasetService: DatasetService) {
+    this.chiffres$ = datasetService.getChiffresParc();
+  }
 
   /** Largeur de la barre en % de la plus grande valeur (au moins 0,6 % pour rester visible). */
   largeur(g: number): number {

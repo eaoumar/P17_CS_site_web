@@ -277,10 +277,17 @@
         "SUBTITLE": "La France est le pays qui dépend le plus du nucléaire pour son électricité dans le monde.",
         "STAT1_LABEL": "réacteurs en service",
         "STAT2_LABEL": "centrales nucléaires",
-        "STAT3_LABEL": "de l'électricité française",
+        "STAT3_LABEL": "de l'électricité produite en France en {{annee}} ({{twh}} TWh, RTE)",
         "STAT4_LABEL": "de puissance installée",
         "STAT5_LABEL": "pays le plus nucléarisé au monde (en %)",
-        "STAT6_LABEL": "de CO₂e/kWh sur le cycle de vie (EDF), contre 820 g pour le charbon (GIEC)"
+        "STAT6_LABEL": "de CO₂e/kWh sur le cycle de vie (EDF), contre 820 g pour le charbon (GIEC)",
+        "LIVE_TITLE": "En ce moment",
+        "LIVE_DISPO": "disponibles maintenant sur {{installe}} GW installés, d'après les indisponibilités déclarées par EDF",
+        "LIVE_REACTEURS": "réacteurs disponibles maintenant (non arrêtés d'après les déclarations)",
+        "LIVE_PROD": "produits le {{date}} : dernière mesure RTE livrée au site",
+        "LIVE_NOTE": "Calculé le {{maintenant}} à l'ouverture de la page. Les indisponibilités sont celles publiées jusqu'au {{publication}} ; la production RTE est mise à jour à chaque livraison de données, ce n'est pas un flux en temps réel.",
+        "SOURCE_PARC": "fiches des centrales du site (OpenData EDF)",
+        "SOURCE_RTE": "RTE, Bilan électrique 2025"
       },
       "CO2": {
         "TITLE": "Combien de CO₂ pour produire 1 kWh ?",

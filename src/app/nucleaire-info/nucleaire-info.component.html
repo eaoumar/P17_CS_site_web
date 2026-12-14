@@ -200,32 +200,63 @@
         <h2>{{ 'NUCLEAIRE_INFO.CHIFFRES.TITLE' | translate }}</h2>
         <p class="section-subtitle">{{ 'NUCLEAIRE_INFO.CHIFFRES.SUBTITLE' | translate }}</p>
       </div>
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-number">59</div>
-          <div class="stat-label">{{ 'NUCLEAIRE_INFO.CHIFFRES.STAT1_LABEL' | translate }}</div>
+      <ng-container *ngIf="chiffres$ | async as c">
+        <!-- Parc en service : calculé depuis centrales_infos.json -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">{{ c.reacteurs }}</div>
+            <div class="stat-label">{{ 'NUCLEAIRE_INFO.CHIFFRES.STAT1_LABEL' | translate }}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">{{ c.centrales }}</div>
+            <div class="stat-label">{{ 'NUCLEAIRE_INFO.CHIFFRES.STAT2_LABEL' | translate }}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">{{ partNucleaire.pourcent | number:'1.0-0':translate.currentLang }} %</div>
+            <div class="stat-label">{{ 'NUCLEAIRE_INFO.CHIFFRES.STAT3_LABEL' | translate:partNucleaire }}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">{{ c.puissanceInstalleeMw / 1000 | number:'1.1-1':translate.currentLang }} GW</div>
+            <div class="stat-label">{{ 'NUCLEAIRE_INFO.CHIFFRES.STAT4_LABEL' | translate }}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">N°1</div>
+            <div class="stat-label">{{ 'NUCLEAIRE_INFO.CHIFFRES.STAT5_LABEL' | translate }}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">{{ co2FacteurG }} g</div>
+            <div class="stat-label">{{ 'NUCLEAIRE_INFO.CHIFFRES.STAT6_LABEL' | translate }}</div>
+          </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-number">18</div>
-          <div class="stat-label">{{ 'NUCLEAIRE_INFO.CHIFFRES.STAT2_LABEL' | translate }}</div>
+
+        <!-- En ce moment : indisponibilités déclarées à l'heure courante + dernière mesure RTE -->
+        <h3 class="live-title"><span style="color: #16a34a">● </span>{{ 'NUCLEAIRE_INFO.CHIFFRES.LIVE_TITLE' | translate }}</h3>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">{{ c.maintenant.disponibleMw / 1000 | number:'1.1-1':translate.currentLang }} GW</div>
+            <div class="stat-label">{{ 'NUCLEAIRE_INFO.CHIFFRES.LIVE_DISPO' | translate:{ installe: (c.puissanceInstalleeMw / 1000 | number:'1.1-1':translate.currentLang) } }}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">{{ c.maintenant.reacteursDisponibles }} / {{ c.reacteurs }}</div>
+            <div class="stat-label">{{ 'NUCLEAIRE_INFO.CHIFFRES.LIVE_REACTEURS' | translate }}</div>
+          </div>
+          <div class="stat-card" *ngIf="c.production">
+            <div class="stat-number">{{ c.production.mw / 1000 | number:'1.1-1':translate.currentLang }} GW</div>
+            <div class="stat-label">{{ 'NUCLEAIRE_INFO.CHIFFRES.LIVE_PROD' | translate:{ date: (c.production.instant | date:'d MMMM y, HH:mm':'':translate.currentLang) } }}</div>
+          </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-number">~70%</div>
-          <div class="stat-label">{{ 'NUCLEAIRE_INFO.CHIFFRES.STAT3_LABEL' | translate }}</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">63 GW</div>
-          <div class="stat-label">{{ 'NUCLEAIRE_INFO.CHIFFRES.STAT4_LABEL' | translate }}</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">N°1</div>
-          <div class="stat-label">{{ 'NUCLEAIRE_INFO.CHIFFRES.STAT5_LABEL' | translate }}</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">4 g</div>
-          <div class="stat-label">{{ 'NUCLEAIRE_INFO.CHIFFRES.STAT6_LABEL' | translate }}</div>
-        </div>
-      </div>
+
+        <p class="co2-sources">
+          {{ 'NUCLEAIRE_INFO.CHIFFRES.LIVE_NOTE' | translate:{
+               maintenant: (c.maintenant.instant | date:'d MMMM y, HH:mm':'':translate.currentLang),
+               publication: (c.dernierePublication | date:'d MMMM y':'':translate.currentLang) } }}
+          <br>
+          {{ 'NUCLEAIRE_INFO.CO2.SOURCES' | translate }}
+          {{ 'NUCLEAIRE_INFO.CHIFFRES.SOURCE_PARC' | translate }} ·
+          <a [href]="partNucleaire.url" target="_blank" rel="noopener noreferrer">{{ 'NUCLEAIRE_INFO.CHIFFRES.SOURCE_RTE' | translate }}</a> ·
+          <a [href]="sourceEdf.url" target="_blank" rel="noopener noreferrer" [title]="sourceEdf.texte">{{ 'NUCLEAIRE_INFO.CO2.SOURCE_EDF' | translate }}</a>
+        </p>
+      </ng-container>
     </div>
   </section>
 

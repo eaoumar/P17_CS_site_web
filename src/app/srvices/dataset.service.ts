@@ -85,6 +85,16 @@ export interface ResumeCentrale {
   sources: { nb_tranches: string | null; caracteristiques: SourceInfo | null };
 }
 
+/** Chiffres clés du parc (page pédagogique), voir getChiffresParc(). */
+export interface ChiffresParc {
+  reacteurs: number;               // réacteurs en service
+  centrales: number;               // centrales ayant au moins un réacteur en service
+  puissanceInstalleeMw: number;
+  maintenant: { instant: string; disponibleMw: number; reacteursDisponibles: number };
+  production: { instant: string; mw: number } | null;   // dernière heure mesurée par RTE
+  dernierePublication: string | null;                    // dernière déclaration d'indisponibilité
+}
+
 /** Métadonnées du fichier (clé _meta). */
 export interface MetaInfos {
   derniere_publication: string | null;  // dernière publication de l'API indisponibilités (AAAA-MM-JJ)
@@ -695,6 +705,57 @@ export class DatasetService {
           : null;
 
         return { resume, tranches, meta };
+      })
+    );
+  }
+
+  /**
+   * Chiffres clés du parc pour la page pédagogique, calculés à l'ouverture :
+   *  - parc : réacteurs et centrales en service, puissance installée (centrales_infos.json) ;
+   *  - maintenant : puissance disponible à l'heure courante d'après les
+   *    indisponibilités déclarées (events.json, mêmes règles que la carte) ;
+   *  - production : dernière heure mesurée par RTE (production_horaire.json),
+   *    null si le fichier est absent.
+   * Les réacteurs arrêtés définitivement (Fessenheim) sont exclus partout.
+   */
+  getChiffresParc(): Observable<ChiffresParc> {
+    const now = new Date();
+    const pad = (n: number) => n.toString().padStart(2, '0');
+    const date = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    return combineLatest([this.infos$, this.getSnapshotForDateTime(date, now.getHours()), this.prodHoraire$]).pipe(
+      map(([infos, snapshot, h]) => {
+        const enService = Object.entries(infos ?? {})
+          .filter(([nom, f]: [string, any]) => !nom.startsWith('_') && f?.statut === 'en service');
+        const noms = new Set(enService.map(([nom]) => nom));
+        const actuels = snapshot.filter(r => noms.has(r.tranche));
+
+        let production: ChiffresParc['production'] = null;
+        if (h) {
+          // Dernière heure où tous les réacteurs en service ont une valeur
+          const n = Math.max(...Object.values(h.unites).map(s => s.length));
+          for (let i = n - 1; i >= 0 && !production; i--) {
+            const vals = [...noms].map(nom => h.unites[nom]?.[i]);
+            if (vals.every(v => v !== null && v !== undefined)) {
+              production = {
+                mw: vals.reduce((t: number, v) => t + Math.max(0, v as number), 0),
+                instant: new Date(Date.parse(h.debut_utc) + i * h.pas_s * 1000).toISOString()
+              };
+            }
+          }
+        }
+
+        return {
+          reacteurs: enService.length,
+          centrales: new Set(enService.map(([, f]: [string, any]) => f.centrale)).size,
+          puissanceInstalleeMw: enService.reduce((t, [, f]: [string, any]) => t + (f.puissance_installee_mw ?? 0), 0),
+          maintenant: {
+            instant: now.toISOString(),
+            disponibleMw: actuels.reduce((t, r) => t + (r.puissance_disponible || 0), 0),
+            reacteursDisponibles: actuels.filter(r => r.puissance_disponible > 0).length
+          },
+          production,
+          dernierePublication: infos?.['_meta']?.derniere_publication ?? null
+        };
       })
     );
   }

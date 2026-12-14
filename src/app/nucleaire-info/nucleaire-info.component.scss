@@ -568,8 +568,9 @@ $border:  #e2e8f0;  // gris clair (bordures de cartes, séparateurs)
   .info-section    { padding: 40px 16px; }
   .steps-container { gap: 8px; }
   .step-arrow      { display: none; }          // flèches masquées, les cartes s'empilent
-  .stats-grid      { grid-template-columns: 1fr 1fr; }
   .network-chain   { flex-direction: column; } // chaîne réseau verticale sur mobile
+  .co2-row          { grid-template-columns: 1fr; gap: 4px; }
+  .co2-equivalences { grid-template-columns: 1fr; }
 
   // Connecteur vertical (rotation de la ligne et de la flèche)
   .network-connector {
@@ -706,7 +707,6 @@ $border:  #e2e8f0;  // gris clair (bordures de cartes, séparateurs)
   a { color: $blue; text-decoration: underline; }
 }
 
-@media (max-width: 640px) {
-  .co2-row          { grid-template-columns: 1fr; gap: 4px; }
-  .co2-equivalences { grid-template-columns: 1fr; }
-}
+
+// Titre « En ce moment » (pastille verte en ligne dans le HTML)
+.live-title { text-align: center; margin: 32px 0 16px; }

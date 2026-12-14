@@ -277,10 +277,17 @@
         "SUBTITLE": "France is the most nuclear-dependent country in the world for its electricity supply.",
         "STAT1_LABEL": "reactors in service",
         "STAT2_LABEL": "nuclear power plants",
-        "STAT3_LABEL": "of French electricity",
+        "STAT3_LABEL": "of electricity generated in France in {{annee}} ({{twh}} TWh, RTE)",
         "STAT4_LABEL": "of installed capacity",
         "STAT5_LABEL": "most nuclear country in the world (by %)",
-        "STAT6_LABEL": "of CO₂e/kWh over the life cycle (EDF), vs 820 g for coal (IPCC)"
+        "STAT6_LABEL": "of CO₂e/kWh over the life cycle (EDF), vs 820 g for coal (IPCC)",
+        "LIVE_TITLE": "Right now",
+        "LIVE_DISPO": "available now out of {{installe}} GW installed, based on outages declared by EDF",
+        "LIVE_REACTEURS": "reactors available now (not shut down according to declarations)",
+        "LIVE_PROD": "generated on {{date}}: latest RTE measurement delivered to the site",
+        "LIVE_NOTE": "Computed on {{maintenant}} when the page was opened. Outages are those published up to {{publication}}; RTE production is updated with each data delivery, it is not a real-time feed.",
+        "SOURCE_PARC": "plant sheets of this site (EDF OpenData)",
+        "SOURCE_RTE": "RTE, 2025 electricity report"
       },
       "CO2": {
         "TITLE": "How much CO₂ to produce 1 kWh?",
