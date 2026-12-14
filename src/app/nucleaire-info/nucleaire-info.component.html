@@ -222,10 +222,60 @@
           <div class="stat-label">{{ 'NUCLEAIRE_INFO.CHIFFRES.STAT5_LABEL' | translate }}</div>
         </div>
         <div class="stat-card">
-          <div class="stat-number">~50 g</div>
+          <div class="stat-number">4 g</div>
           <div class="stat-label">{{ 'NUCLEAIRE_INFO.CHIFFRES.STAT6_LABEL' | translate }}</div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6 : CO₂ par kWh, comparaison des moyens de production -->
+  <section class="info-section section--white">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2>{{ 'NUCLEAIRE_INFO.CO2.TITLE' | translate }}</h2>
+        <p class="section-subtitle" [innerHTML]="'NUCLEAIRE_INFO.CO2.SUBTITLE' | translate"></p>
+      </div>
+
+      <div class="co2-chart" role="list">
+        <div class="co2-row" role="listitem" *ngFor="let m of moyensCo2"
+             [class.co2-row--nucleaire]="m.nucleaire">
+          <div class="co2-label">
+            {{ 'NUCLEAIRE_INFO.CO2.MOYENS.' + m.cle | translate }}
+            <span class="co2-source">{{ (m.source === 'edf' ? 'NUCLEAIRE_INFO.CO2.SOURCE_EDF_SHORT' : 'NUCLEAIRE_INFO.CO2.SOURCE_GIEC_SHORT') | translate }}</span>
+          </div>
+          <div class="co2-track">
+            <div class="co2-bar" [style.width.%]="largeur(m.g)"></div>
+            <span class="co2-value">{{ m.g | number:'1.0-0':translate.currentLang }} g</span>
+          </div>
+        </div>
+      </div>
+      <p class="co2-unit">{{ 'NUCLEAIRE_INFO.CO2.UNIT' | translate }}</p>
+
+      <div class="co2-equivalences">
+        <div class="co2-eq">
+          <div class="co2-eq-number">×{{ rapport('CHARBON') | number:'1.0-0':translate.currentLang }}</div>
+          <div class="co2-eq-label">{{ 'NUCLEAIRE_INFO.CO2.EQ_COAL' | translate }}</div>
+        </div>
+        <div class="co2-eq">
+          <div class="co2-eq-number">×{{ rapport('GAZ') | number:'1.0-0':translate.currentLang }}</div>
+          <div class="co2-eq-label">{{ 'NUCLEAIRE_INFO.CO2.EQ_GAS' | translate }}</div>
+        </div>
+        <div class="co2-eq">
+          <div class="co2-eq-number">≈</div>
+          <div class="co2-eq-label">{{ 'NUCLEAIRE_INFO.CO2.EQ_WIND' | translate }}</div>
+        </div>
+      </div>
+
+      <div class="info-box info-box--centered">
+        <div [innerHTML]="'NUCLEAIRE_INFO.CO2.INFO_BOX' | translate"></div>
+      </div>
+
+      <p class="co2-sources">
+        {{ 'NUCLEAIRE_INFO.CO2.SOURCES' | translate }}
+        <a [href]="sourceEdf.url" target="_blank" rel="noopener noreferrer" [title]="sourceEdf.texte">{{ 'NUCLEAIRE_INFO.CO2.SOURCE_EDF' | translate }}</a> ·
+        <a [href]="sourceGiec.url" target="_blank" rel="noopener noreferrer" [title]="sourceGiec.texte">{{ 'NUCLEAIRE_INFO.CO2.SOURCE_GIEC' | translate }}</a>
+      </p>
     </div>
   </section>
 

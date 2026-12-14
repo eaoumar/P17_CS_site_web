@@ -27,6 +27,7 @@ import { Subscription, combineLatest } from 'rxjs';
 import { Dispo } from '../app.component.models';
 import { CommonModule } from '@angular/common';
 import { CentraleInfos, DatasetService, FicheTranche, ProductionPoint, SourceInfo } from '../srvices/dataset.service';
+import { CO2_CHARBON_G_KWH, CO2_NUCLEAIRE_G_KWH, SOURCE_CO2_EDF } from '../co2';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { registerLocaleData } from '@angular/common';
@@ -307,6 +308,29 @@ export class CentraleComponent implements OnInit, OnDestroy {
     const c = annee ? t.production_couverture?.[annee] : null;
     return c === null || c === undefined || c >= 0.995 ? null : Math.round(c * 100);
   }
+
+  /**
+   * Émissions de CO₂ sur le cycle de vie d'une tranche pour l'année, en tonnes
+   * (production annuelle RTE × facteur EDF). Une production nette négative
+   * (réacteur à l'arrêt qui consomme) compte pour 0.
+   */
+  co2Tonnes(t: FicheTranche, annee: string | null, facteurG = CO2_NUCLEAIRE_G_KWH): number | null {
+    const v = annee ? t.production_annuelle_mwh?.[annee] : null;
+    if (v === null || v === undefined) return null;
+    return Math.max(0, v) * facteurG / 1000;   // MWh × g/kWh = kg ; / 1000 = t
+  }
+
+  /** Total de la centrale pour l'année (null si aucune tranche n'a de valeur). */
+  co2Centrale(annee: string | null, facteurG = CO2_NUCLEAIRE_G_KWH): number | null {
+    const v = (this.infos?.tranches ?? [])
+      .map(t => this.co2Tonnes(t, annee, facteurG))
+      .filter((x): x is number => x !== null);
+    return v.length ? v.reduce((a, b) => a + b, 0) : null;
+  }
+
+  readonly co2FacteurG = CO2_NUCLEAIRE_G_KWH;
+  readonly co2CharbonG = CO2_CHARBON_G_KWH;
+  readonly sourceCo2: SourceInfo = SOURCE_CO2_EDF;
 
   sourceProduction(): SourceInfo | null {
     return this.infos?.tranches.find(t => t.sources.production)?.sources.production ?? null;

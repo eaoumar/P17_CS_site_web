@@ -220,6 +220,33 @@
           <p class="fiche-methode">{{ 'CENTRALE.FICHE.PRODUCTION_METHOD' | translate }}</p>
           <ng-container *ngTemplateOutlet="source; context: { $implicit: sourceProduction() }"></ng-container>
         </div>
+
+        <!-- Émissions de CO₂ sur le cycle de vie : production de l'année choisie ci-dessus × facteur EDF -->
+        <div class="fiche-bloc" *ngIf="anneesProduction().length && estConnue(co2Centrale(anneeProduction))">
+          <h5 class="fiche-bloc-titre">{{ 'CENTRALE.FICHE.CO2_TITLE' | translate:{ annee: anneeProduction } }}</h5>
+          <dl class="fiche-grid">
+            <div class="fiche-row" *ngFor="let t of infos.tranches; trackBy: trackTranche">
+              <dt>{{ t.nom }}</dt>
+              <dd>
+                <ng-container *ngIf="estConnue(co2Tonnes(t, anneeProduction)); else nd">
+                  {{ co2Tonnes(t, anneeProduction) | number:'1.0-0':translate.currentLang }} {{ 'CENTRALE.FICHE.CO2_TONNES' | translate }}
+                </ng-container>
+              </dd>
+            </div>
+            <div class="fiche-row fiche-row--total">
+              <dt>{{ 'CENTRALE.FICHE.CO2_TOTAL' | translate }}</dt>
+              <dd>{{ co2Centrale(anneeProduction) | number:'1.0-0':translate.currentLang }} {{ 'CENTRALE.FICHE.CO2_TONNES' | translate }}</dd>
+            </div>
+          </dl>
+          <p class="fiche-comparaison">
+            {{ 'CENTRALE.FICHE.CO2_COAL' | translate:{
+                 g: co2CharbonG,
+                 t: (co2Centrale(anneeProduction, co2CharbonG) | number:'1.0-0':translate.currentLang)
+               } }}
+          </p>
+          <p class="fiche-methode">{{ 'CENTRALE.FICHE.CO2_METHOD' | translate:{ g: co2FacteurG } }}</p>
+          <ng-container *ngTemplateOutlet="source; context: { $implicit: sourceCo2 }"></ng-container>
+        </div>
       </div>
     </div>
 

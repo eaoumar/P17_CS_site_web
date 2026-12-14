@@ -600,3 +600,113 @@ $border:  #e2e8f0;  // gris clair (bordures de cartes, séparateurs)
 @media (max-width: 400px) {
   .stats-grid { grid-template-columns: 1fr; }
 }
+
+
+// ============================================================
+// SECTION CO₂ : COMPARAISON DES MOYENS DE PRODUCTION
+// ============================================================
+
+.co2-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.co2-row {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  align-items: center;
+  gap: 12px;
+
+  &--nucleaire {
+    .co2-label { color: $blue; font-weight: 700; }
+    .co2-bar   { background: $orange; }
+    .co2-value { color: $orange; font-weight: 700; }
+  }
+}
+
+.co2-label {
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+.co2-source {
+  display: block;
+  font-size: 0.72rem;
+  color: $gray;
+}
+
+.co2-track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.co2-bar {
+  height: 14px;
+  min-width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: $blue;
+}
+
+.co2-value {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: $blue;
+  white-space: nowrap;
+}
+
+.co2-unit {
+  max-width: 820px;
+  margin: 10px auto 0;
+  font-size: 0.8rem;
+  color: $gray;
+  text-align: right;
+}
+
+.co2-equivalences {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 820px;
+  margin: 32px auto 0;
+}
+
+.co2-eq {
+  background: $light;
+  border: 1px solid $border;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+
+  .co2-eq-number {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: $orange;
+  }
+
+  .co2-eq-label {
+    margin-top: 4px;
+    font-size: 0.85rem;
+    color: #334155;
+    line-height: 1.4;
+  }
+}
+
+.co2-sources {
+  max-width: 820px;
+  margin: 20px auto 0;
+  font-size: 0.8rem;
+  color: $gray;
+  line-height: 1.5;
+
+  a { color: $blue; text-decoration: underline; }
+}
+
+@media (max-width: 640px) {
+  .co2-row          { grid-template-columns: 1fr; gap: 4px; }
+  .co2-equivalences { grid-template-columns: 1fr; }
+}

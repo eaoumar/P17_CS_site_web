@@ -16,8 +16,14 @@
 // ============================================================
 
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { CommonModule, registerLocaleData } from '@angular/common';
+import localeFr from '@angular/common/locales/fr';
+import localeEn from '@angular/common/locales/en';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { MOYENS_CO2, SOURCE_CO2_EDF, SOURCE_CO2_GIEC } from '../co2';
+
+registerLocaleData(localeFr, 'fr');  // séparateur de milliers des nombres (pipe number)
+registerLocaleData(localeEn, 'en');
 
 @Component({
   selector: 'app-nucleaire-info',
@@ -48,4 +54,24 @@ export class NucleaireInfoComponent {
     { number: 5, titleKey: 'NUCLEAIRE_INFO.FONCTIONNEMENT.STEP5_TITLE', descKey: 'NUCLEAIRE_INFO.FONCTIONNEMENT.STEP5_DESC' },
     { number: 6, titleKey: 'NUCLEAIRE_INFO.FONCTIONNEMENT.STEP6_TITLE', descKey: 'NUCLEAIRE_INFO.FONCTIONNEMENT.STEP6_DESC' },
   ];
+
+  /** Section CO₂ : facteurs d'émission sur le cycle de vie (voir src/app/co2.ts). */
+  readonly moyensCo2 = MOYENS_CO2;
+  readonly sourceEdf = SOURCE_CO2_EDF;
+  readonly sourceGiec = SOURCE_CO2_GIEC;
+  private readonly co2Max = Math.max(...MOYENS_CO2.map(m => m.g));
+
+  constructor(public translate: TranslateService) {}
+
+  /** Largeur de la barre en % de la plus grande valeur (au moins 0,6 % pour rester visible). */
+  largeur(g: number): number {
+    return Math.max(0.6, (g / this.co2Max) * 100);
+  }
+
+  /** Combien de fois un moyen de production émet plus que le parc nucléaire d'EDF. */
+  rapport(cle: string): number {
+    const m = MOYENS_CO2.find(x => x.cle === cle);
+    const nuc = MOYENS_CO2.find(x => x.cle === 'NUCLEAIRE_EDF');
+    return m && nuc ? m.g / nuc.g : 0;
+  }
 }

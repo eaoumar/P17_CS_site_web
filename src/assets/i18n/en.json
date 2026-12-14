@@ -192,7 +192,12 @@
         "PRODUCTION": "Annual generation (RTE)",
         "PRODUCTION_UNIT": "GWh",
         "PRODUCTION_PARTIAL": "{{pct}}% of hours",
-        "PRODUCTION_METHOD": "Sum of the hourly generation published by RTE for each unit. An incomplete year shows the share of hours with data."
+        "PRODUCTION_METHOD": "Sum of the hourly generation published by RTE for each unit. An incomplete year shows the share of hours with data.",
+        "CO2_TITLE": "Life-cycle CO₂ emissions ({{annee}})",
+        "CO2_TONNES": "t CO₂e",
+        "CO2_TOTAL": "Plant total",
+        "CO2_COAL": "With coal ({{g}} g CO₂e/kWh, IPCC median), the same generation would have emitted about {{t}} t CO₂e.",
+        "CO2_METHOD": "Annual RTE generation above × {{g}} g CO₂e/kWh, EDF's life-cycle emission factor for its nuclear kWh (construction, fuel, operation, decommissioning). A nuclear plant emits no CO₂ while operating."
       }
     },
     "ERROR": {
@@ -275,7 +280,34 @@
         "STAT3_LABEL": "of French electricity",
         "STAT4_LABEL": "of installed capacity",
         "STAT5_LABEL": "most nuclear country in the world (by %)",
-        "STAT6_LABEL": "of CO₂/kWh (vs 820 g for coal)"
+        "STAT6_LABEL": "of CO₂e/kWh over the life cycle (EDF), vs 820 g for coal (IPCC)"
+      },
+      "CO2": {
+        "TITLE": "How much CO₂ to produce 1 kWh?",
+        "SUBTITLE": "Emissions over the whole <strong>life cycle</strong> of each generation technology: construction, fuel, operation and decommissioning.",
+        "UNIT": "grams of CO₂ equivalent per kWh produced (g CO₂e/kWh)",
+        "MOYENS": {
+          "CHARBON": "Coal",
+          "GAZ": "Gas (combined cycle)",
+          "BIOMASSE": "Biomass",
+          "PV_SOL": "Utility-scale solar PV",
+          "PV_TOIT": "Rooftop solar PV",
+          "GEOTHERMIE": "Geothermal",
+          "HYDRAULIQUE": "Hydropower",
+          "NUCLEAIRE_GIEC": "Nuclear (global median)",
+          "EOLIEN_MER": "Offshore wind",
+          "EOLIEN_TERRE": "Onshore wind",
+          "NUCLEAIRE_EDF": "Nuclear, EDF fleet in France"
+        },
+        "SOURCE_GIEC_SHORT": "IPCC, global median",
+        "SOURCE_EDF_SHORT": "EDF, life-cycle assessment",
+        "EQ_COAL": "more CO₂ for the same kWh produced from coal",
+        "EQ_GAS": "more CO₂ for the same kWh produced from gas",
+        "EQ_WIND": "nuclear and wind are in the same range, the lowest of all generation technologies",
+        "INFO_BOX": "<strong>Why two values for nuclear?</strong> The IPCC gives a <strong>global median</strong> (12 g), based on studies of plants worldwide. EDF assessed <strong>its own French fleet</strong> (3.7 g, rounded to 4 g) following the ISO life-cycle assessment standards. The gap comes mainly from the scope (one specific fleet or the whole world) and the data used. This is the value used in the plant sheets.",
+        "SOURCES": "Sources:",
+        "SOURCE_EDF": "EDF, life-cycle assessment of the nuclear kWh (2022)",
+        "SOURCE_GIEC": "IPCC, Fifth Assessment Report, WG III, Annex III (2014)"
       }
     }
   }

@@ -192,7 +192,12 @@
         "PRODUCTION": "Production annuelle (RTE)",
         "PRODUCTION_UNIT": "GWh",
         "PRODUCTION_PARTIAL": "{{pct}} % des heures",
-        "PRODUCTION_METHOD": "Somme des productions horaires publiées par RTE pour chaque groupe. Une année incomplète est signalée par la part des heures connues."
+        "PRODUCTION_METHOD": "Somme des productions horaires publiées par RTE pour chaque groupe. Une année incomplète est signalée par la part des heures connues.",
+        "CO2_TITLE": "Émissions de CO₂ sur le cycle de vie ({{annee}})",
+        "CO2_TONNES": "t CO₂e",
+        "CO2_TOTAL": "Total de la centrale",
+        "CO2_COAL": "Avec du charbon ({{g}} g CO₂e/kWh, médiane du GIEC), la même production aurait émis environ {{t}} t CO₂e.",
+        "CO2_METHOD": "Production annuelle RTE ci-dessus × {{g}} g CO₂e/kWh, facteur d'émission du kWh nucléaire d'EDF sur tout le cycle de vie (construction, combustible, exploitation, démantèlement). Une centrale nucléaire n'émet pas de CO₂ en fonctionnement."
       }
     },
     "ERROR": {
@@ -275,7 +280,34 @@
         "STAT3_LABEL": "de l'électricité française",
         "STAT4_LABEL": "de puissance installée",
         "STAT5_LABEL": "pays le plus nucléarisé au monde (en %)",
-        "STAT6_LABEL": "de CO₂/kWh (vs 820 g pour le charbon)"
+        "STAT6_LABEL": "de CO₂e/kWh sur le cycle de vie (EDF), contre 820 g pour le charbon (GIEC)"
+      },
+      "CO2": {
+        "TITLE": "Combien de CO₂ pour produire 1 kWh ?",
+        "SUBTITLE": "Émissions sur tout le <strong>cycle de vie</strong> de chaque moyen de production : construction, combustible, exploitation et démantèlement.",
+        "UNIT": "grammes d'équivalent CO₂ par kWh produit (g CO₂e/kWh)",
+        "MOYENS": {
+          "CHARBON": "Charbon",
+          "GAZ": "Gaz (cycle combiné)",
+          "BIOMASSE": "Biomasse",
+          "PV_SOL": "Solaire photovoltaïque au sol",
+          "PV_TOIT": "Solaire photovoltaïque en toiture",
+          "GEOTHERMIE": "Géothermie",
+          "HYDRAULIQUE": "Hydraulique",
+          "NUCLEAIRE_GIEC": "Nucléaire (médiane mondiale)",
+          "EOLIEN_MER": "Éolien en mer",
+          "EOLIEN_TERRE": "Éolien terrestre",
+          "NUCLEAIRE_EDF": "Nucléaire, parc EDF en France"
+        },
+        "SOURCE_GIEC_SHORT": "GIEC, médiane mondiale",
+        "SOURCE_EDF_SHORT": "EDF, analyse de cycle de vie",
+        "EQ_COAL": "plus de CO₂ pour le même kWh produit au charbon",
+        "EQ_GAS": "plus de CO₂ pour le même kWh produit au gaz",
+        "EQ_WIND": "le nucléaire et l'éolien sont dans le même ordre de grandeur, le plus bas de tous les moyens de production",
+        "INFO_BOX": "<strong>Pourquoi deux valeurs pour le nucléaire ?</strong> Le GIEC donne une <strong>médiane mondiale</strong> (12 g), calculée à partir d'études sur des centrales du monde entier. EDF a mesuré <strong>son propre parc français</strong> (3,7 g, arrondis à 4 g) selon les normes ISO de l'analyse de cycle de vie. L'écart tient surtout au périmètre (un parc précis ou le monde entier) et aux données utilisées. C'est la valeur utilisée dans les fiches des centrales.",
+        "SOURCES": "Sources :",
+        "SOURCE_EDF": "EDF, analyse de cycle de vie du kWh nucléaire (2022)",
+        "SOURCE_GIEC": "GIEC, 5e rapport, groupe III, annexe III (2014)"
       }
     }
   }

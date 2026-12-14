@@ -458,3 +458,20 @@
   color: #8a5a00;
   font-size: 12px;
 }
+
+// ─── Émissions de CO₂ (cycle de vie) ────────────────────────────────────────
+.fiche-row--total {
+  border-top: 1px solid #e0e3ea;
+  padding-top: 6px;
+
+  dt, dd {
+    font-weight: 600;
+  }
+}
+
+.fiche-comparaison {
+  margin: 0;
+  font-size: 13px;
+  color: #333;
+  line-height: 1.4;
+}
